@@ -4291,7 +4291,7 @@ class Component extends DCLogic {
       this.syncFirestore();
     }).catch(e => console.error('review seed', e && e.message, e));
 
-    import(new URL('firebase-boards.js?v=20261112b', document.baseURI).href).then(fb => {
+    import(new URL('firebase-boards.js?v=20261130a', document.baseURI).href).then(fb => {
       this._fb = fb;
       fb.watchAuth(u => this.setState({ authUser: u })).catch(() => {});
     }).catch(e => console.error('firebase load', e));
@@ -4345,12 +4345,12 @@ class Component extends DCLogic {
     if (!payload.sel) payload = Object.assign({}, payload, { sel: this.selectionFields() });
     const run = (fb) => fb.addConsult(payload).catch(e => console.error('consult', e));
     if (this._fb && this._fb.addConsult) { run(this._fb); return; }
-    import(new URL('firebase-boards.js?v=20261112b', document.baseURI).href).then(fb => { this._fb = fb; run(fb); }).catch(fail);
+    import(new URL('firebase-boards.js?v=20261130a', document.baseURI).href).then(fb => { this._fb = fb; run(fb); }).catch(fail);
   }
 
   syncFirestore() {
     if (!this._fb) {
-      import(new URL('firebase-boards.js?v=20261112b', document.baseURI).href).then(fb => { this._fb = fb; this.syncFirestore(); }).catch(() => {});
+      import(new URL('firebase-boards.js?v=20261130a', document.baseURI).href).then(fb => { this._fb = fb; this.syncFirestore(); }).catch(() => {});
       return;
     }
     const norm = (o, kind) => ({
@@ -5469,6 +5469,17 @@ class Component extends DCLogic {
   }
 }
 
+</script>
+<!-- 네이버 광고 공통 스크립트 -->
+<script type="text/javascript" src="//wcs.naver.net/wcslog.js"></script>
+<script type="text/javascript">
+if (!wcs_add) var wcs_add={};
+wcs_add["wa"] = "s_5690b1882884";
+if (!_nasa) var _nasa={};
+if(window.wcs){
+wcs.inflow();
+wcs_do();
+}
 </script>
 </body>
 </html>

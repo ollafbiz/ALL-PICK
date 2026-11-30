@@ -325,7 +325,7 @@
         } : {}
       };
       try {
-        const fb = await import(new URL('firebase-boards.js?v=20261112b', document.baseURI).href);
+        const fb = await import(new URL('firebase-boards.js?v=20261130a', document.baseURI).href);
         await fb.addConsult(payload);
         f.remove();
         await say('✅ 상담 신청이 접수됐어요!\n<b>' + esc(name) + '</b>님, 곧 전문 상담사가 연락드릴게요.\n급하시면 1800-9774로 바로 전화 주셔도 돼요.');

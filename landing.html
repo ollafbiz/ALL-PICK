@@ -12,26 +12,29 @@
 <meta name="robots" content="noindex">
 <title>올픽 | 인터넷 가입 현금 지원금 최대 138만원</title>
 <link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: #eef1f6; color: #111827; font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; letter-spacing: -0.4px; word-break: keep-all; }
+  body { margin: 0; background: #eef1f6; color: #111827; font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; letter-spacing: -0.4px; word-break: keep-all; }
   .page { background: #fff; min-height: 100vh; padding-bottom: 96px; overflow: hidden; }
   .wrap { max-width: 1080px; margin: 0 auto; }
   .wrap.narrow { max-width: 760px; }
   .sec { padding: 44px 22px; }
-  .eyebrow { font-size: 14px; font-weight: 700; color: #2563eb; margin: 0 0 8px; }
-  .h2 { margin: 0 0 22px; font-size: 25px; line-height: 1.35; font-weight: 800; letter-spacing: -0.8px; }
+  .eyebrow { font-size: 15.5px; font-weight: 700; color: #2563eb; margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+  .eyebrow::before { content: ''; width: 3px; height: 16px; border-radius: 2px; background: #2a60ff; flex-shrink: 0; }
+  .h2 { margin: 0 0 26px; font-size: 25px; line-height: 1.35; font-weight: 700; letter-spacing: -0.8px; color: #0f172a; }
 
   /* 1. 히어로 */
   .hero { background: linear-gradient(180deg,#2a60ff 0%,#2f66ff 40%,#5c8dff 62%,#a9c3ff 78%,#e6eeff 90%,#ffffff 100%); color: #fff; text-align: center; padding: 30px 0 70px; position: relative; }
   .hero-grid { display: flex; flex-direction: column; gap: 4px; }
-  .hero .pill { display: inline-block; background: rgba(255,255,255,.14); border-radius: 999px; padding: 8px 16px; font-size: 13.5px; font-weight: 700; }
+  .hero .pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(15,27,77,.35); border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 6px 16px 6px 7px; font-size: 13.5px; font-weight: 700; }
+  .hero .pill b { background: #ffd000; color: #0f172a; border-radius: 999px; padding: 3px 9px; font-size: 12px; font-weight: 900; }
   .hero .sub { margin: 18px 0 2px; font-size: 18px; font-weight: 700; opacity: .95; }
   .hero .big { margin: 0; font-size: 50px; line-height: 1.15; font-weight: 900; letter-spacing: -2px; }
   .hero .big em { font-style: normal; color: #ffd000; background: linear-gradient(180deg, #fff27a 0%, #ffd000 55%, #ffb300 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 3px 0 rgba(10,30,120,.35)); }
-  .hero .plus { margin: 4px 0 0; font-size: 18px; font-weight: 800; }
-  .hero .plus em { font-style: normal; font-weight: 900; display: inline-block; background: #ff3b4f; color: #fff; padding: 2px 10px 4px; border-radius: 999px; margin-left: 4px; box-shadow: 0 4px 10px rgba(180,0,20,.35); }
+  .hero .plus { margin: 6px 0 0; font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; line-height: 1; }
+  .hero .plus em { font-style: normal; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; height: 1.6em; padding: 0 .55em; background: #ff3b4f; color: #fff; border-radius: 999px; line-height: 1; box-shadow: 0 4px 10px rgba(180,0,20,.35); }
   .art .s { position: absolute; color: #fff; opacity: .85; font-size: 18px; }
   .art .tag { position: absolute; right: -8px; top: -6px; z-index: 3; width: 96px; height: 96px; border-radius: 50%; background: #fff; transform: rotate(12deg); box-shadow: 0 12px 24px rgba(8,28,110,.3); display: flex; align-items: center; justify-content: center; }
   .art .tag .in { width: 84px; height: 84px; border-radius: 50%; border: 2.5px solid #e5333f; box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4.5px #e5333f; color: #e5333f; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.05;
@@ -72,7 +75,8 @@
   .ph .res b { display: block; font-size: 28px; font-weight: 900; color: #2a60ff; letter-spacing: -1px; line-height: 1.2; }
   .ph .res b span { font-size: 13px; }
   .ph .res b em { font-style: normal; margin-left: 3px; color: #ff3b4f; font-size: 15px; font-weight: 900; letter-spacing: 0; }
-  .ph .cta { margin-top: 10px; background: #0f172a; color: #fff; font-size: 11px; font-weight: 800; text-align: center; padding: 9px; border-radius: 12px; }
+  .ph .sc { display: flex; flex-direction: column; }
+  .ph .cta { margin-top: auto; margin-bottom: 18px; background: #0f172a; color: #fff; font-size: 11px; font-weight: 800; text-align: center; padding: 9px; border-radius: 12px; }
   .ph .home { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); width: 64px; height: 4px; border-radius: 3px; background: #0f172a; opacity: .8; }
   .info { display: flex; gap: 10px; padding: 0 16px 22px; overflow-x: auto; scrollbar-width: none; }
   .info::-webkit-scrollbar { display: none; }
@@ -88,66 +92,88 @@
   .perks .pk:nth-child(2n) { border-left: 1px solid #eef1f6; }
   .perks .pk i { display: block; width: 44px; height: 44px; margin: 0 auto 8px; }
   .perks .pk i svg { width: 100%; height: 100%; display: block; }
-  .perks .pk b { display: block; font-size: 14.5px; font-weight: 800; letter-spacing: -.5px; }
-  .perks .pk span { display: block; font-size: 12px; color: #94a3b8; margin-top: 2px; }
+  .perks .pk br.mb { display: none; }
+  .perks .pk b { display: block; font-size: 15px; font-weight: 700; letter-spacing: -.4px; color: #111827; }
+  .perks .pk span { display: block; font-size: 12.5px; font-weight: 500; color: #64748b; margin-top: 3px; }
 
   /* 2. 신청 폼 */
   .form { background: #fff; color: #111827; text-align: left; border-radius: 26px; padding: 26px 20px 22px; margin: 0 16px; box-shadow: 0 14px 40px rgba(15,23,42,.22); }
-  .form h3 { margin: 0; font-size: 22px; font-weight: 800; }
-  .form .d { margin: 6px 0 16px; font-size: 14px; color: #6b7280; }
-  .form label.l { display: block; font-size: 14px; font-weight: 700; color: #374151; margin: 14px 0 7px; }
+  .form h3 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -.6px; color: #0f172a; }
+  .form .d { margin: 6px 0 16px; font-size: 14.5px; color: #475569; }
+  .form .d b { color: #2a60ff; font-weight: 700; }
+  .form label.l { display: block; font-size: 14px; font-weight: 600; color: #334155; margin: 14px 0 7px; }
   .form input[type=text], .form input[type=tel] { width: 100%; height: 50px; border: 1.5px solid #d6dbe3; background: #f4f6f9; border-radius: 13px; padding: 0 15px; font-family: inherit; font-size: 16px; font-weight: 500; outline: none; }
   .form input:focus { border-color: #93b4fb; background: #fff; }
   .agree { margin-top: 16px; display: flex; flex-direction: column; gap: 9px; }
-  .agree label { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: #374151; }
+  .agree label { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: #475569; }
+  .agree label b { font-weight: 600; color: #334155; }
+  .form input::placeholder { color: #9aa4b2; font-weight: 400; }
   .agree input { width: 18px; height: 18px; accent-color: #2563eb; flex-shrink: 0; }
   .agree a { color: #2563eb; text-decoration: underline; cursor: pointer; font-size: 12.5px; }
   .terms { display: none; background: #f8fafc; border-radius: 10px; padding: 11px 12px; font-size: 12px; color: #4b5563; line-height: 1.6; }
   .terms.open { display: block; }
   .err { color: #e11d48; font-size: 13px; min-height: 18px; margin: 10px 0 0; }
-  .btn { display: block; width: 100%; height: 56px; border: none; border-radius: 14px; background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #fff; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer; box-shadow: 0 10px 22px rgba(37,99,235,.3); }
+  .btn { display: block; width: 100%; height: 56px; border: none; border-radius: 14px; background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #fff; font-family: inherit; font-size: 17px; font-weight: 700; letter-spacing: -.3px; cursor: pointer; box-shadow: 0 10px 22px rgba(37,99,235,.3); }
   .btn:disabled { opacity: .6; }
 
   /* 3. 비교 */
   .sec.vs { padding-top: 10px; }
   .vs .hl { color: #2a60ff; }
-  .vs-grid { display: flex; flex-direction: column; gap: 10px; }
-  .vs-card { border-radius: 20px; padding: 20px 18px 8px; position: relative; }
+  .vs-grid { display: flex; flex-direction: column; gap: 6px; }
+  .vs-card { border-radius: 18px; padding: 16px 16px 4px; position: relative; }
   .vs-card.them { background: #f6f8fc; border: 1px solid #e8edf5; }
   .vs-card.us { background: #fff; border: 2px solid #2a60ff; box-shadow: 0 16px 32px rgba(42,96,255,.15); margin-top: 12px; }
-  .vs-card .badge { position: absolute; top: -14px; left: 18px; background: #2a60ff; color: #fff; font-size: 12.5px; font-weight: 800; padding: 6px 12px; border-radius: 999px; }
-  .vs-card .who { margin: 0; font-size: 13px; font-weight: 700; color: #64748b; }
-  .vs-card.us .who { color: #2a60ff; font-weight: 800; }
-  .vs-card .plan { margin: 4px 0 10px; font-size: 15.5px; font-weight: 800; }
-  .vs-card .r { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid #e5e9f2; font-size: 14.5px; }
+  .vs-card .badge { position: absolute; top: -14px; left: 18px; background: #2a60ff; color: #fff; font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px; }
+  .vs-card .who { margin: 0; font-size: 13px; font-weight: 500; color: #64748b; }
+  .vs-card.us .who { color: #2a60ff; font-weight: 600; }
+  .vs-card .plan { margin: 3px 0 8px; font-size: 15px; font-weight: 700; color: #0f172a; }
+  .vs-card .r { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid #e5e9f2; font-size: 13.5px; }
   .vs-card.us .r { border-color: #e3eaff; }
-  .vs-card .r span { color: #64748b; }
-  .vs-card.them .r b { color: #475569; font-weight: 600; }
+  .vs-card .r span { color: #64748b; font-weight: 400; }
+  .vs-card.them .r b { color: #475569; font-weight: 500; }
   .vs-card.them .r b.dim { color: #cbd5e1; }
-  .vs-card.us .r b { color: #1d4ed8; font-weight: 800; }
-  .vs-card.us .r b.big { font-size: 24px; color: #2a60ff; letter-spacing: -.8px; }
-  .vs-card.us .r b.big em { font-style: normal; color: #ff3b4f; font-size: 16px; }
-  .vs-mid { text-align: center; font-size: 18px; font-weight: 900; color: #2a60ff; }
-  .vs-sum { margin-top: 18px; background: #172a78; color: #fff; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
-  .vs-sum span { font-size: 14px; font-weight: 700; opacity: .9; }
-  .vs-sum b { font-size: 19px; }
-  .vs-sum em { font-style: normal; color: #ffd000; }
+  .vs-card.us .r b { color: #1d4ed8; font-weight: 600; }
+  .vs-card.us .r b.big { font-size: 21px; font-weight: 800; color: #2a60ff; letter-spacing: -.8px; }
+  .vs-card.us .r b.big em { font-style: normal; color: #ff3b4f; font-size: 18px; font-weight: 800; margin-left: 2px; }
+  .vs-mid { text-align: center; font-size: 15px; font-weight: 800; color: #94a3b8; letter-spacing: 1px; }
+  .vs-sum { margin-top: 14px; background: #172a78; color: #fff; border-radius: 14px; padding: 13px 16px; display: flex; flex-direction: column; gap: 3px; }
+  .vs-sum span { font-size: 13px; font-weight: 600; opacity: .92; }
+  .vs-sum b { font-size: 17px; font-weight: 700; }
+  .vs-sum em { font-style: normal; color: #ffd000; font-weight: 800; }
   .vs-note { margin: 10px 0 0; font-size: 12px; color: #94a3b8; }
 
   /* 4. Top3 */
   .top { background: #f5f7fb; }
-  .card { position: relative; background: #fff; border-radius: 22px; overflow: hidden; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(15,23,42,.06); text-align: center; }
-  .card .rib { position: absolute; top: 14px; left: -30px; transform: rotate(-45deg); background: #3b82f6; color: #fff; font-size: 12px; font-weight: 800; padding: 4px 34px; }
-  .card .scene { height: 140px; display: flex; align-items: flex-end; justify-content: center; gap: 4px; font-size: 52px; background: linear-gradient(180deg, #eef3ff, #fff); padding-bottom: 10px; }
-  .card .body { padding: 4px 18px 22px; }
-  .card .who { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; color: #374151; }
-  .card .who b { background: #2563eb; color: #fff; border-radius: 999px; padding: 3px 10px; font-size: 13.5px; }
-  .card .price { display: inline-flex; align-items: center; gap: 8px; margin: 12px 0 0; font-size: 15px; font-weight: 700; }
-  .card .price small { border: 1px solid #d6dbe3; border-radius: 7px; padding: 2px 7px; font-size: 12px; font-weight: 800; }
-  .card .money { margin: 12px 0 0; font-size: 20px; font-weight: 800; }
-  .card .money em { font-style: normal; font-size: 40px; color: #e11d48; letter-spacing: -1.5px; }
-  .card .bonus { font-size: 13.5px; font-weight: 700; color: #2563eb; }
-  .top .note { font-size: 12px; color: #9ca3af; text-align: center; margin: 6px 0 0; }
+  .uline { position: relative; white-space: nowrap; }
+  .uline::after { content: ''; position: absolute; left: 2%; right: 2%; bottom: -8px; height: 8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 8 Q100 -2 198 6' stroke='%236f97ff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat; }
+  .picks { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
+  .pc { background: #fff; border-radius: 22px; padding: 6px; border: 1px solid #e6ecf7; box-shadow: 0 10px 26px rgba(30,64,175,.08); }
+  .pc.one { border: 2px solid #2a60ff; box-shadow: 0 14px 34px rgba(42,96,255,.2); }
+  .pc .ill { border-radius: 17px; overflow: hidden; aspect-ratio: 2.15 / 1; background: #eef2fb; }
+  .pc .ill img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pc .bd { padding: 14px 14px 10px; }
+  .pc .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #3346d3; background: #e8ebff; padding: 6px 13px 6px 11px; border-radius: 999px; }
+  .pc.one .tag { color: #fff; background: #2a60ff; }
+  .pc .hh { margin: 10px 0 0; font-size: 13px; color: #64748b; }
+  .pc .pd { margin: 3px 0 10px; font-size: 17px; font-weight: 700; color: #0f172a; letter-spacing: -.4px; }
+  .pc .r { display: flex; justify-content: space-between; align-items: center; padding: 11px 2px; border-top: 1px solid #edf1f7; border-bottom: 1px solid #edf1f7; font-size: 14px; }
+  .pc .r span { color: #64748b; }
+  .pc .r span small { font-size: 11.5px; color: #94a3b8; }
+  .pc .r b { font-weight: 600; color: #0f172a; }
+  .pc .cash { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; background: #f3f6fd; border-radius: 14px; padding: 11px 16px; }
+  .pc .cash span { font-size: 14px; color: #334155; padding-right: 14px; border-right: 1px solid #d5ddec; }
+  .pc .cash b { font-size: 26px; font-weight: 800; color: #1e40d8; letter-spacing: -.8px; }
+  .pc .cash b em { font-style: normal; color: #ff3b4f; font-size: 21px; font-weight: 800; }
+
+  /* 4-1. 후기 */
+  .rv-grid { display: grid; gap: 14px; }
+  .rv { display: flex; gap: 12px; align-items: flex-start; }
+  .rv img { width: 52px; height: 52px; object-fit: cover; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 6px 14px rgba(30,64,175,.15); flex-shrink: 0; }
+  .bub { flex: 1; background: #fff; border: 1px solid #e6ecf7; border-radius: 4px 18px 18px 18px; padding: 14px 16px; box-shadow: 0 8px 20px rgba(30,64,175,.06); }
+  .rh { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .rh b { font-size: 14px; font-weight: 700; color: #0f172a; }
+  .rh .st { color: #ffb400; font-size: 13px; letter-spacing: 1px; }
+  .bub p { margin: 6px 0 0; font-size: 13.5px; word-break: normal; line-height: 1.6; color: #334155; }
 
   /* 5. 숫자 */
   .stats { background: linear-gradient(160deg, #2563eb, #1d4ed8); color: #fff; text-align: center; padding: 38px 22px; }
@@ -157,28 +183,60 @@
   .stats span { font-size: 13.5px; opacity: .85; }
 
   /* 6. 절차 */
-  .steps { position: relative; padding-left: 4px; }
-  .step { display: flex; gap: 14px; padding-bottom: 22px; position: relative; }
-  .step::before { content: ''; position: absolute; left: 15px; top: 32px; bottom: 0; width: 2px; background: #dbe4ff; }
-  .step:last-child::before { display: none; }
-  .step i { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #2563eb; color: #fff; font-style: normal; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
-  .step b { display: block; font-size: 16px; font-weight: 800; margin-top: 5px; }
-  .step span { font-size: 13.5px; color: #6b7280; }
+  .flow-d { margin: -10px 0 20px; font-size: 14.5px; line-height: 1.6; color: #64748b; }
+  .flow-list { display: grid; gap: 10px; }
+  .fs { display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid #e6ecf7; border-radius: 16px; padding: 13px 16px; box-shadow: 0 8px 20px rgba(30,64,175,.06); }
+  .fs .no { flex-shrink: 0; width: 48px; font-size: 12.5px; font-weight: 800; color: #2a60ff; }
+  .fs i { flex-shrink: 0; width: 38px; height: 38px; }
+  .fs i svg { width: 100%; height: 100%; display: block; }
+  .fs div b { display: block; font-size: 15.5px; font-weight: 700; color: #0f172a; }
+  .fs div span { font-size: 13px; color: #64748b; }
+  .fs.last { background: #2a60ff; border-color: #2a60ff; box-shadow: 0 12px 26px rgba(42,96,255,.28); }
+  .fs.last .no { color: #cfe0ff; }
+  .fs.last div b { color: #fff; }
+  .fs.last div span { color: #dbe6ff; }
+
+  .endcta { background: linear-gradient(180deg, #ffffff 0%, #eef3ff 40%, #c9d9ff 100%); }
+  .end-h { margin: 0; font-size: 25px; font-weight: 700; letter-spacing: -0.8px; line-height: 1.35; color: #0f172a; }
+  .end-h em { font-style: normal; color: #2a60ff; }
+  .end-s { margin: 12px 0 22px; font-size: 15px; font-weight: 500; line-height: 1.6; color: #475569; }
+  .end-f { background: #fff; border: 1.5px solid #c3d2ef; border-radius: 22px; padding: 24px 22px 22px; box-shadow: 0 2px 6px rgba(15,27,77,.05), 0 10px 24px rgba(42,96,255,.08); }
+  .end-l { display: block; font-size: 15px; font-weight: 700; color: #1e293b; }
+  .end-f input[type=text], .end-f input[type=tel] { display: block; width: 100%; box-sizing: border-box; border: 0; border-bottom: 2px solid #b9c3d3; height: 48px; background: transparent; font-family: inherit; font-size: 18px; color: #0f172a; padding: 0; margin-bottom: 18px; outline: none; border-radius: 0; }
+  .end-f input:focus { border-bottom-color: #2a60ff; }
+  .end-f input::placeholder { color: #8791a3; }
+  .end-f .agree { margin-top: 0; }
+  .end-f .err { margin-top: 6px; }
+  .end-f .err:empty { display: none; }
+  .end-btn { display: block; width: 100%; height: 58px; margin-top: 14px; border: 0; border-radius: 99px; background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #fff; font-family: inherit; font-size: 18px; font-weight: 800; letter-spacing: -.2px; cursor: pointer; box-shadow: 0 10px 22px rgba(37,99,235,.32); text-shadow: 0 1px 1px rgba(0,0,0,.12); }
+  .end-btn:disabled { opacity: .6; }
+  .flow { background: #0f1b4d; }
+  .flow .h2 { color: #fff; }
+  .flow .eyebrow { color: #8fb0ff; }
+  .flow .eyebrow::before { background: #8fb0ff; }
+  .flow .flow-d { color: #b6c2e2; }
+  .flow-ck { list-style: none; padding: 0; margin: -4px 0 22px; display: grid; gap: 8px; }
+  .flow-ck li { display: flex; align-items: center; gap: 9px; font-size: 14.5px; color: #dbe4ff; }
+  .flow-ck li::before { content: ''; flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; background: #2a60ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.2l2.6 2.6L14 7.4' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat; }
+  .fs { border-color: transparent; box-shadow: 0 8px 22px rgba(0,0,0,.18); }
 
   /* 7. FAQ */
-  .faq details { border: 1px solid #e5e7eb; border-radius: 14px; margin-bottom: 10px; padding: 0 16px; background: #fff; }
-  .faq summary { list-style: none; cursor: pointer; padding: 17px 0; font-size: 15px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: '⌄'; color: #9ca3af; font-size: 18px; transition: transform .2s; }
-  .faq details[open] summary::after { transform: rotate(180deg); }
-  .faq p { margin: 0 0 16px; font-size: 14px; color: #4b5563; line-height: 1.6; white-space: pre-line; }
+  .chat { display: grid; gap: 16px; }
+  .qa .ask { margin: 0 0 6px auto; width: fit-content; max-width: 86%; background: #2a60ff; color: #fff; font-size: 14px; font-weight: 600; padding: 10px 14px; border-radius: 16px 16px 4px 16px; }
+  .qa .ans { display: flex; gap: 8px; align-items: flex-start; }
+  .qa .av { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #eef3ff; color: #2a60ff; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .qa .ans p { margin: 0; max-width: 86%; background: #fff; border: 1px solid #e6ecf7; border-radius: 4px 16px 16px 16px; padding: 10px 14px; font-size: 13.5px; line-height: 1.55; color: #334155; box-shadow: 0 6px 16px rgba(30,64,175,.05); }
+  .mo-only { display: inline; }
 
   /* 푸터 · 하단 버튼 */
-  .foot { background: #f5f7fb; padding: 26px 22px 30px; font-size: 12px; color: #9ca3af; line-height: 1.75; }
-  .foot b { display: block; color: #4b5563; font-size: 14px; margin-bottom: 6px; }
+  .foot { background: #fafbfd; border-top: 1px solid #eef1f7; padding: 30px 22px 34px; font-size: 12.5px; color: #8590a8; line-height: 1.75; }
+  .foot b { display: block; color: #33405e; font-size: 15px; margin-bottom: 8px; }
+  .foot p { margin: 0; }
+  .foot a { color: #33405e; font-weight: 700; text-decoration: none; }
+  .foot .cp { margin-top: 14px; padding-top: 14px; border-top: 1px solid #edf0f6; color: #a0aac0; }
   .sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; pointer-events: none; transition: transform .25s, opacity .25s; }
-  .sticky.hide { opacity: 0; transform: translateY(100%); }
-  .sticky.hide .in { pointer-events: none; }
+  .sticky.hide, .sticky.hide2 { opacity: 0; transform: translateY(100%); }
+  .sticky.hide .in, .sticky.hide2 .in { pointer-events: none; }
   @media (max-width: 899px) {
     .hero { padding-top: 22px; }
     .hero .pill { display: none; }
@@ -192,41 +250,204 @@
     .form input[type=text], .form input[type=tel] { height: 46px; }
     .agree { margin-top: 12px; gap: 7px; }
     .err { margin-top: 6px; min-height: 14px; }
+    .vs-card.us { padding-top: 24px; margin-top: 14px; }
+    .perks { grid-template-columns: repeat(4, 1fr); border-radius: 18px; margin: 16px 16px 0; }
+    .perks .pk { padding: 14px 4px 13px; border-top: none !important; border-left: 1px solid #eef1f6; }
+    .perks .pk:first-child { border-left: none; }
+    .perks .pk i { width: 34px; height: 34px; margin-bottom: 6px; }
+    .perks .pk b { font-size: 12px; line-height: 1.3; letter-spacing: -.5px; word-break: keep-all; }
+    .perks .pk span { display: none; }
+    .perks .pk br.mb { display: inline; }
+    .rv-grid { gap: 10px; }
+    .rv { gap: 10px; }
+    .rv img { width: 42px; height: 42px; border-width: 2px; }
+    .bub { padding: 10px 13px; border-radius: 4px 14px 14px 14px; }
+    .rh b { font-size: 13px; }
+    .rh .st { font-size: 11px; }
+    .bub p { margin-top: 3px; font-size: 13px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    /* 모바일 첫 화면: 신청폼 + 장점 4개까지 한 화면 */
+    .hero { padding-top: 26px; }
+    .hero .sub { font-size: 15px; }
+    .hero .big { font-size: 38px; letter-spacing: -1.5px; }
+    .hero .plus { font-size: 15px; margin-top: 4px; }
+    .art { transform: scale(.34); margin: 0 auto -284px; }
+    .form { padding: 16px 16px 14px; }
+    .form h3 { font-size: 18px; }
+    .form .d { margin: 2px 0 2px; font-size: 12.5px; }
+    .form label.l { margin: 7px 0 4px; }
+    .form input[type=text], .form input[type=tel] { height: 42px; }
+    .form input::placeholder { font-size: 14px; }
+    .agree { margin-top: 10px; }
+    .form .err:empty { display: none; }
+    .form .btn { height: 48px; margin-top: 10px; font-size: 16px; }
+    .perks { margin-top: 10px; }
+    .perks .pk { padding: 7px 2px 6px; }
+    .perks .pk i { width: 22px; height: 22px; margin-bottom: 3px; }
+    .perks .pk b { font-size: 10.5px; line-height: 1.3; font-weight: 600; color: #334155; }
+    /* 모바일 비교표: 두 카드 나란히 → 한 화면 */
+    .vs-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; align-items: stretch; }
+    .vs-mid { display: none; }
+    .vs-card { padding: 22px 12px 4px; border-radius: 16px; }
+    .vs-card.us { margin-top: 0; padding-top: 22px; }
+    .vs-card .badge { top: -12px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 11px; padding: 5px 10px; }
+    .vs-card .who { font-size: 12px; }
+    .vs-card .plan { font-size: 13.5px; margin: 2px 0 8px; white-space: nowrap; }
+    .vs-card .r { height: 40px; padding: 0; font-size: 12.5px; gap: 6px; }
+    .vs-card.us .r span { display: none; }
+    .vs-card.us .r { justify-content: center; }
+    .vs-card.us .who, .vs-card.us .plan { text-align: center; }
+    .vs-card.us .r b.big { font-size: 18px; }
+    .vs-card.us .r b.big em { font-size: 15px; }
+    .vs-grid { grid-template-columns: 1.12fr 1fr; gap: 6px; }
+    .vs-card.them { padding-left: 10px; padding-right: 10px; }
+    .vs-card.them .r { font-size: 12px; }
+    .vs-card.them .plan { font-size: 13px; }
+    .vs-card.us { margin: -10px 0; padding: 28px 12px 14px; border-width: 2.5px; box-shadow: 0 18px 36px rgba(42,96,255,.25); }
+    .vs-card.us .r { font-size: 14.5px; }
+    .vs-card.us .plan { font-size: 14.5px; }
+    .vs-card.us .who { font-size: 13px; }
+    .vs-card.us .r b.big { font-size: 21px; }
+    .vs-card.us .r b.big em { font-size: 17px; }
+    .vs-card .badge { top: -14px; font-size: 12px; padding: 6px 12px; box-shadow: 0 6px 14px rgba(42,96,255,.3); }
+    .vs-sum { margin-top: 24px; }
+    .sec.vs { padding-top: 44px; }
+    /* 모바일 Top3: 가로형 카드 → 한 화면 */
+    .picks { gap: 10px; margin-top: 0; }
+    .pc { display: grid; grid-template-columns: 96px 1fr; gap: 0; padding: 5px; border-radius: 18px; }
+    .pc .ill { aspect-ratio: auto; height: 100%; min-height: 128px; border-radius: 14px; }
+    .pc .ill img { object-position: center; }
+    .pc .bd { padding: 8px 8px 6px 12px; }
+    .pc .tag { font-size: 11px; padding: 3px 9px 3px 8px; gap: 4px; }
+    .pc .tag svg { width: 13px; height: 13px; }
+    .pc .hh { display: inline; margin: 0 0 0 5px; font-size: 10.5px; white-space: nowrap; letter-spacing: -.3px; }
+    .pc:nth-child(1) .ill img { object-position: 35% center; }
+    .pc:nth-child(3) .ill img { object-position: 25% center; }
+    .pc .pd { margin: 5px 0 5px; font-size: 14px; }
+    .pc .r { padding: 5px 0; font-size: 12px; border-bottom: 0; }
+    .pc .r span small { font-size: 10px; }
+    .pc .cash { margin-top: 2px; padding: 6px 10px; border-radius: 10px; }
+    .pc .cash span { font-size: 12px; padding-right: 8px; }
+    .pc .cash b { font-size: 20px; }
+    .pc .cash b em { font-size: 15px; }
+    /* Top3 A안: 사진 덜 잘리게 */
+    .pc { grid-template-columns: 124px 1fr; align-items: center; }
+    .pc .ill { aspect-ratio: 1.25 / 1; height: auto; min-height: 0; border-radius: 12px; }
+    .pc .ill img, .pc:nth-child(1) .ill img, .pc:nth-child(3) .ill img { object-position: center; }
+    .pc .bd { padding: 8px 6px 6px 10px; }
+    .pc .hh { display: none; }
+    .pc .pd { font-size: 13.5px; line-height: 1.3; }
+    .pc .r { font-size: 12px; }
+    .pc .r span small { display: none; }
+    .pc .cash { padding: 5px 9px; }
+    .pc .cash span { font-size: 11.5px; padding-right: 6px; }
+    .pc .cash b { font-size: 19px; }
+    .pc .cash b em { font-size: 14px; }
+    /* 모바일 FAQ: 한 화면 */
+    .chat { gap: 10px; }
+    .qa .ask { margin-bottom: 5px; font-size: 13px; padding: 8px 12px; border-radius: 14px 14px 4px 14px; }
+    .qa .av { width: 26px; height: 26px; font-size: 9.5px; }
+    .qa .ans { gap: 6px; }
+    .qa .ans p { max-width: 90%; font-size: 12.5px; line-height: 1.5; padding: 8px 12px; border-radius: 4px 14px 14px 14px; }
+    /* 모바일 신청 절차: 한 화면 */
+    .flow-ck { gap: 6px; margin-bottom: 18px; }
+    .flow-ck li { font-size: 13.5px; }
+    .flow-ck li::before { width: 18px; height: 18px; }
+    .flow-list { gap: 8px; }
+    .fs { padding: 10px 14px; gap: 12px; border-radius: 14px; }
+    .fs .no { width: 44px; font-size: 12px; }
+    .fs i { width: 32px; height: 32px; }
+    .fs div b { font-size: 14.5px; }
+    .fs div span { font-size: 12px; }
+    /* 모바일 마지막 신청: 첫 화면 폼과 크기 맞춤 */
+    .end-f { padding: 16px 16px 14px; }
+    .end-l { font-size: 13px; }
+    .end-f input[type=text], .end-f input[type=tel] { height: 42px; font-size: 16px; margin-bottom: 10px; }
+    .end-f input::placeholder { font-size: 14px; }
+    .end-f .agree label { font-size: 13px; }
+    .end-btn { height: 48px; margin-top: 10px; font-size: 16px; border-radius: 14px; }
+    .foot { padding: 22px 18px 26px; font-size: 10.5px; line-height: 1.7; letter-spacing: -.2px; }
+    .foot b { font-size: 12.5px; margin-bottom: 4px; }
+    .foot-sep { display: none; }
   }
   @media (min-width: 900px) {
     .page { padding-bottom: 0; }
     .sticky { display: none; }
     .hero { padding: 48px 24px 100px; }
     .sec.vs { padding-top: 16px; }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 420px; align-items: center; gap: 48px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 470px; align-items: center; gap: 40px; }
     .hero .big { font-size: 68px; }
     .hero .sub { font-size: 24px; }
     .hero .plus { font-size: 24px; }
     .art { height: 450px; width: 380px; }
     .info { overflow: visible; justify-content: center; padding: 0; }
-    .form { margin: 0; padding: 30px 26px 26px; }
+    .form { margin: 0; position: relative; top: 34px; padding: 40px 40px 48px; border-radius: 28px; box-shadow: 0 24px 60px rgba(8,28,110,.28); }
+    .form h3 { font-size: 28px; letter-spacing: -.8px; }
+    .form .d { font-size: 16.5px; margin: 10px 0 32px; }
+    .form label.l { font-size: 15px; margin: 26px 0 10px; }
+    .form input[type=text], .form input[type=tel] { height: 56px; font-size: 16.5px; border-radius: 14px; }
+    .agree { margin-top: 26px; }
+    .agree label { font-size: 14px; }
+    .form .btn { height: 64px; font-size: 18.5px; border-radius: 16px; margin-top: 14px; }
     .perks { grid-template-columns: repeat(4, 1fr); margin: 40px auto 0; border-radius: 22px; }
     .perks .pk { padding: 24px 10px 22px; border-top: none; border-left: 1px solid #eef1f6; }
     .perks .pk:first-child { border-left: none; }
     .perks .pk i { width: 52px; height: 52px; margin-bottom: 10px; }
-    .perks .pk b { font-size: 16px; }
-    .perks .pk span { font-size: 13px; }
+    .perks .pk b { font-size: 17px; }
+    .perks .pk span { font-size: 14px; }
 
     .sec { padding: 72px 24px; }
-    .h2 { font-size: 34px; }
+    .h2 { font-size: 38px; margin-bottom: 38px; }
     .vs .mo-br { display: none; }
     .vs-grid { display: grid; grid-template-columns: 1fr 64px 1fr; align-items: center; gap: 0; }
     .vs-card { padding: 26px 26px 12px; border-radius: 22px; }
     .vs-card.us { margin-top: 0; }
     .vs-card .r { font-size: 15.5px; padding: 13px 0; }
     .vs-card.us .r b.big { font-size: 26px; }
+    .vs-card.us .r b.big em { font-size: 23px; }
     .vs-mid { font-size: 22px; }
     .vs-sum { flex-direction: row; justify-content: space-between; align-items: center; padding: 18px 26px; }
     .vs-sum span { font-size: 17px; }
     .vs-sum b { font-size: 22px; }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .card { margin-bottom: 0; }
+    .picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
+    .pc { padding: 7px; border-radius: 24px; }
+    .pc .bd { padding: 18px 18px 12px; }
+    .pc .pd { font-size: 19px; }
+    .pc .r { font-size: 15px; padding: 13px 2px; }
+    .pc .cash { padding: 13px 18px; }
+    .pc .cash b { font-size: 30px; }
+    .pc .cash b em { font-size: 24px; }
     .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .end-v { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .end-f { padding: 34px 36px 30px; border-radius: 24px; }
+    .end-h { font-size: 38px; letter-spacing: -1px; line-height: 1.3; }
+    .end-s { font-size: 17px; margin: 18px 0 0; }
+    .end-f input[type=text], .end-f input[type=tel] { height: 52px; font-size: 20px; margin-bottom: 22px; }
+    .end-l { font-size: 16px; }
+    .end-btn { height: 64px; margin-top: 10px; font-size: 19.5px; }
+    .flow-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 56px; align-items: center; }
+    .flow-d { font-size: 16px; margin-bottom: 0; }
+    .flow-grid { align-items: stretch; }
+    .flow-hd { display: flex; flex-direction: column; padding: 4px 0; position: relative; }
+    .flow-hd::after { content: '4'; position: absolute; right: 20px; bottom: -40px; font-size: 340px; font-weight: 900; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px rgba(143,176,255,.22); pointer-events: none; }
+    .flow-hd .h2 { font-size: 38px; line-height: 1.3; }
+    .flow-ck { margin: 28px 0 0; gap: 14px; position: relative; z-index: 1; }
+    .flow-ck li { font-size: 17px; gap: 11px; }
+    .flow-ck li::before { width: 22px; height: 22px; }
+    .flow-list { gap: 12px; }
+    .fs { padding: 16px 22px; gap: 18px; border-radius: 18px; }
+    .fs .no { width: 56px; font-size: 14px; }
+    .fs i { width: 46px; height: 46px; }
+    .fs div b { font-size: 17px; }
+    .fs div span { font-size: 14px; }
+    .rv-grid { grid-template-columns: 1fr 1fr; gap: 18px 24px; }
+    .rv img { width: 84px; height: 84px; }
+    .bub { padding: 16px 20px; }
+    .rh .st { font-size: 15px; }
+    .mo-only { display: none; }
+    .chat { grid-template-columns: 1fr 1fr; gap: 22px 32px; }
+    .qa .ask { font-size: 15.5px; padding: 12px 18px; }
+    .qa .av { width: 38px; height: 38px; font-size: 12px; }
+    .qa .ans p { font-size: 15px; padding: 12px 18px; }
     .foot { padding: 32px 24px; }
   }
   .sticky .in { max-width: 480px; margin: 0 auto; padding: 12px 16px 16px; background: linear-gradient(180deg, rgba(255,255,255,0), #fff 40%); pointer-events: auto; }
@@ -239,7 +460,7 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-l">
-        <span class="pill">올픽만 가능한 최대 지원금 혜택</span>
+        <span class="pill"><b>+α</b>비밀지원금은 상담 시 공개</span>
         <p class="sub">인터넷·TV 가입 · 유심 변경</p>
         <p class="big">최대 <em>138</em>만원</p>
         <p class="plus">비밀지원금 별도 <em>+α</em></p>
@@ -259,37 +480,36 @@
           </div></div>
           <div class="coin near" style="width:66px;height:66px;font-size:30px;left:6px;top:150px;transform:rotate(-14deg)">₩</div>
           <div class="coin near" style="width:58px;height:58px;font-size:26px;right:0px;top:210px;transform:rotate(12deg)">₩</div>
-          <div class="coin near" style="width:46px;height:46px;font-size:20px;right:44px;bottom:22px;transform:rotate(-8deg)">₩</div>
+          <div class="coin near" style="width:46px;height:46px;font-size:20px;right:22px;bottom:6px;transform:rotate(-8deg)">₩</div>
         </div>
       </div>
       <div class="form" id="consult">
-        <h3>내 인터넷 지원금 확인하기</h3>
-        <p class="d">이름과 연락처만 남겨 주세요 · 상담 무료</p>
+        <h3>나는 얼마 받을 수 있을까?</h3>
+        <p class="d">받을 수 있는 <b>최대 지원금</b>을 바로 알려드려요</p>
         <label class="l" for="f-name">이름</label>
-        <input type="text" id="f-name" autocomplete="name" maxlength="20" placeholder="홍길동">
+        <input type="text" id="f-name" autocomplete="name" maxlength="20" placeholder="이름을 입력해 주세요">
         <label class="l" for="f-tel">연락처</label>
-        <input type="tel" id="f-tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="휴대폰 번호">
+        <input type="tel" id="f-tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000">
         <div class="agree">
           <label><input type="checkbox" id="a1" checked><span><b>(필수)</b> 개인정보의 수집 및 이용</span> <a data-t="t1">보기</a></label>
           <div class="terms" id="t1">수집 항목: 이름, 연락처<br>이용 목적: 인터넷·TV 가입 상담 및 혜택 안내<br>보유 기간: 상담 완료 후 지체 없이 파기 (관계 법령에 따라 보관이 필요한 경우 해당 기간)<br>동의를 거부할 수 있으나, 거부 시 상담이 어렵습니다.</div>
-          <label><input type="checkbox" id="a2"><span>(선택) 마케팅 정보 수신 동의</span> <a data-t="t2">보기</a></label>
-          <div class="terms" id="t2">이벤트·신규 혜택 안내를 문자 또는 전화로 받습니다. 동의하지 않아도 상담에는 영향이 없습니다.</div>
         </div>
         <div class="err" id="f-err"></div>
         <button type="button" class="btn" id="f-submit">최대 지원금 확인하기</button>
       </div>
     </div>
     <div class="wrap perks">
-      <div class="pk"><i aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="32" height="32" rx="5" fill="#4f93fa"/><path d="M6 14a5 5 0 0 1 5-5h22a5 5 0 0 1 5 5v4H6z" fill="#2f7cf6"/><rect x="10" y="21" width="24" height="16" rx="2.5" fill="#fff"/><rect x="13" y="4" width="4.5" height="10" rx="2.25" fill="#1f5fd1"/><rect x="26.5" y="4" width="4.5" height="10" rx="2.25" fill="#1f5fd1"/><path d="M14 26h6M14 31h4" stroke="#c9dcfb" stroke-width="2.5" stroke-linecap="round"/><circle cx="35" cy="35" r="9" fill="#ffc64d"/><path d="m30.5 35 3 3 6-6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>설치 당일 현금 입금</b><span>개통 확인 시 당일 지급</span></div>
-      <div class="pk"><i aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="9" y="7" width="27" height="34" rx="5" fill="#ffb84d"/><rect x="13" y="12" width="19" height="25" rx="2.5" fill="#ffffff"/><rect x="16" y="4" width="13" height="7" rx="3" fill="#e8952a"/><path d="M17 20h11M17 25h8" stroke="#d8dde6" stroke-width="2.5" stroke-linecap="round"/><circle cx="33" cy="33" r="7.5" fill="#ffffff" stroke="#2f7cf6" stroke-width="3.5"/><path d="m38.5 38.5 4.5 4.5" stroke="#2f7cf6" stroke-width="4" stroke-linecap="round"/></svg></i><b>5개 통신사 한 번에 비교</b><span>KT·SK·LG U+·헬로·스카이</span></div>
-      <div class="pk"><i aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 26v-3a15 15 0 0 1 30 0v3" fill="none" stroke="#8b7cf6" stroke-width="4.5" stroke-linecap="round"/><rect x="5" y="24" width="10" height="15" rx="4" fill="#a493ff"/><rect x="33" y="24" width="10" height="15" rx="4" fill="#a493ff"/><path d="M38 39c0 4-4 6-10 6" fill="none" stroke="#8b7cf6" stroke-width="3" stroke-linecap="round"/><rect x="23" y="42" width="7" height="5" rx="2.5" fill="#6d5ce8"/></svg></i><b>365일 전문 상담</b><span>오전 9시 ~ 오후 8시</span></div>
-      <div class="pk"><i aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="8" y="21" width="32" height="22" rx="3.5" fill="#4f93fa"/><rect x="5" y="14" width="38" height="9" rx="3" fill="#2f7cf6"/><rect x="21" y="14" width="6" height="29" fill="#ffc64d"/><path d="M24 14c-3-7-12-8-11-2 .6 3 6 2 11 2zM24 14c3-7 12-8 11-2-.6 3-6 2-11 2z" fill="#ffc64d"/><path d="M24 14c-3-7-12-8-11-2M24 14c3-7 12-8 11-2" fill="none" stroke="#e8952a" stroke-width="1.6"/></svg></i><b>상담·견적 무료</b><span>가입 의무 없어요</span></div>
+      <div class="pk"><i aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="32" height="32" rx="5" fill="#4f93fa"/><path d="M6 14a5 5 0 0 1 5-5h22a5 5 0 0 1 5 5v4H6z" fill="#2f7cf6"/><rect x="10" y="21" width="24" height="16" rx="2.5" fill="#fff"/><rect x="13" y="4" width="4.5" height="10" rx="2.25" fill="#1f5fd1"/><rect x="26.5" y="4" width="4.5" height="10" rx="2.25" fill="#1f5fd1"/><path d="M14 26h6M14 31h4" stroke="#c9dcfb" stroke-width="2.5" stroke-linecap="round"/><circle cx="35" cy="35" r="9" fill="#ffc64d"/><path d="m30.5 35 3 3 6-6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>설치 당일<br class="mb"> 현금 입금</b><span>개통 확인 시 당일 지급</span></div>
+      <div class="pk"><i aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="9" y="7" width="27" height="34" rx="5" fill="#ffb84d"/><rect x="13" y="12" width="19" height="25" rx="2.5" fill="#ffffff"/><rect x="16" y="4" width="13" height="7" rx="3" fill="#e8952a"/><path d="M17 20h11M17 25h8" stroke="#d8dde6" stroke-width="2.5" stroke-linecap="round"/><circle cx="33" cy="33" r="7.5" fill="#ffffff" stroke="#2f7cf6" stroke-width="3.5"/><path d="m38.5 38.5 4.5 4.5" stroke="#2f7cf6" stroke-width="4" stroke-linecap="round"/></svg></i><b>5개 통신사<br class="mb"> 한 번에 비교</b><span>KT·SK·LG U+·헬로·스카이</span></div>
+      <div class="pk"><i aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 26v-3a15 15 0 0 1 30 0v3" fill="none" stroke="#8b7cf6" stroke-width="4.5" stroke-linecap="round"/><rect x="5" y="24" width="10" height="15" rx="4" fill="#a493ff"/><rect x="33" y="24" width="10" height="15" rx="4" fill="#a493ff"/><path d="M38 39c0 4-4 6-10 6" fill="none" stroke="#8b7cf6" stroke-width="3" stroke-linecap="round"/><rect x="23" y="42" width="7" height="5" rx="2.5" fill="#6d5ce8"/></svg></i><b>365일<br class="mb"> 전문 상담</b><span>오전 9시 ~ 오후 8시</span></div>
+      <div class="pk"><i aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="8" y="21" width="32" height="22" rx="3.5" fill="#4f93fa"/><rect x="5" y="14" width="38" height="9" rx="3" fill="#2f7cf6"/><rect x="21" y="14" width="6" height="29" fill="#ffc64d"/><path d="M24 14c-3-7-12-8-11-2 .6 3 6 2 11 2zM24 14c3-7 12-8 11-2-.6 3-6 2-11 2z" fill="#ffc64d"/><path d="M24 14c-3-7-12-8-11-2M24 14c3-7 12-8 11-2" fill="none" stroke="#e8952a" stroke-width="1.6"/></svg></i><b>상담·견적<br class="mb"> 무료</b><span>가입 의무 없어요</span></div>
     </div>
   </section>
 
   <!-- 3. 비교 -->
   <section class="sec vs"><div class="wrap">
-    <h2 class="h2">같은 인터넷, 같은 요금인데 <br class="mo-br"><span class="hl">받는 돈이 달라요</span></h2>
+    <p class="eyebrow">같은 상품으로 비교해 봤어요</p>
+    <h2 class="h2">같은 상품, 같은 요금인데 <br class="mo-br"><span class="hl">받는 돈이 달라요</span></h2>
     <div class="vs-grid">
       <div class="vs-card them">
         <p class="who">통신사 직접 가입</p><p class="plan">SK 500M + B tv</p>
@@ -316,62 +536,104 @@
   <!-- 4. Top3 -->
   <section class="sec top"><div class="wrap">
     <p class="eyebrow">올픽 인기 견적 Top 3</p>
-    <h2 class="h2">가장 많이 찾는<br>인터넷 견적 탑 3</h2>
-    <div class="cards">
-    <div class="card"><span class="rib">Best 01</span><div class="scene" aria-hidden="true">🪴👨‍👩‍👧‍👦📺</div><div class="body">
-      <div class="who"><b>3~4인 가구</b> 고급형 인터넷+TV</div><br>
-      <div class="price"><small>SK</small> 500M + B tv · 월 요금 42,900원</div>
-      <div class="money">현금 <em>52</em>만원</div><div class="bonus">+ 비밀지원금 추가 혜택</div>
-    </div></div>
-    <div class="card"><span class="rib">Best 02</span><div class="scene" aria-hidden="true">🪴🧑‍💻🛋️</div><div class="body">
-      <div class="who"><b>1인 가구</b> 가성비 인터넷</div><br>
-      <div class="price"><small>LG U+</small> 100M 인터넷 · 월 요금 22,000원</div>
-      <div class="money">현금 <em>20</em>만원</div><div class="bonus">+ 비밀지원금 추가 혜택</div>
-    </div></div>
-    <div class="card"><span class="rib">Best 03</span><div class="scene" aria-hidden="true">💡👫📺</div><div class="body">
-      <div class="who"><b>1~2인 가구</b> 실속형 인터넷+TV</div><br>
-      <div class="price"><small>SK</small> 100M + B tv · 월 요금 36,300원</div>
-      <div class="money">현금 <em>43</em>만원</div><div class="bonus">+ 비밀지원금 추가 혜택</div>
-    </div></div>
+    <h2 class="h2">가장 많이 찾는 <span class="uline">인터넷 견적</span></h2>
+    <div class="picks">
+      <div class="pc one">
+        <div class="ill"><img src="images/pick-family.webp" alt="4인 가족이 소파에서 TV를 보는 모습"></div>
+        <div class="bd">
+          <span class="tag"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="#ffc83d"/></svg>가족 PICK</span>
+          <p class="hh">3~4인 가구</p><p class="pd">SK 500M + B tv 스탠다드</p>
+          <div class="r"><span>월 요금 <small>(결합 시)</small></span><b>39,600원</b></div>
+          <div class="cash"><span>현금 지원금</span><b>52만원 <em>+α</em></b></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="ill"><img src="images/pick-single.webp" alt="혼자 노트북으로 인터넷을 쓰는 모습"></div>
+        <div class="bd">
+          <span class="tag"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z" fill="currentColor"/></svg>혼자 PICK</span>
+          <p class="hh">1인 가구</p><p class="pd">LG U+ 100M 인터넷</p>
+          <div class="r"><span>월 요금 <small>(결합 시)</small></span><b>16,500원</b></div>
+          <div class="cash"><span>현금 지원금</span><b>20만원 <em>+α</em></b></div>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="ill"><img src="images/pick-couple.webp" alt="신혼부부가 소파에서 TV를 보는 모습"></div>
+        <div class="bd">
+          <span class="tag"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="8.5" cy="8.5" r="3.6" fill="currentColor"/><path d="M1.5 20c0-4 3.1-6.6 7-6.6s7 2.6 7 6.6z" fill="currentColor"/><circle cx="16.5" cy="8" r="3.2" fill="currentColor" opacity=".75"/><path d="M14 13.6c.8-.3 1.7-.4 2.6-.4 3.5 0 6 2.4 6 6H17" fill="currentColor" opacity=".75"/></svg>둘이 PICK</span>
+          <p class="hh">신혼부부 · 1~2인 가구</p><p class="pd">SK 100M + B tv 스탠다드</p>
+          <div class="r"><span>월 요금</span><b>35,200원</b></div>
+          <div class="cash"><span>현금 지원금</span><b>43만원 <em>+α</em></b></div>
+        </div>
+      </div>
     </div>
-    <p class="note">요금과 지원금은 올픽 요금표 기준이며, 가입 조건에 따라 달라질 수 있습니다.</p>
   </div></section>
 
-  <!-- 5. 숫자 -->
-  <section class="stats"><div class="wrap stats-row">
-    <div><b>최대 138<small>만원</small></b><span>인터넷·TV·유심 지원금</span></div>
-    <div><b>5<small>개 통신사</small></b><span>한 번에 비교</span></div>
-    <div><b>365<small>일</small></b><span>전문 상담센터 운영</span></div>
+  <!-- 4-1. 후기 -->
+  <section class="sec revs"><div class="wrap">
+    <p class="eyebrow">실제 고객 후기</p>
+    <h2 class="h2">“이래서 올픽으로 바꿨어요”</h2>
+    <div class="rv-grid">
+      <div class="rv"><img src="images/review-ryu-1110.webp" alt="류** 고객님 설치 사진"><div class="bub"><div class="rh"><b>류** 고객님</b><span class="st" aria-label="별점 5점">★★★★★</span></div><p>응답 엄청 빠르시고 지원금도 제일 많이 주셔요. 원스톱으로 따로 해지할 필요도 없어서 너무 편했어요</p></div></div>
+      <div class="rv"><img src="images/review-hwang-1011.webp" alt="황** 고객님 설치 사진"><div class="bub"><div class="rh"><b>황** 고객님</b><span class="st" aria-label="별점 5점">★★★★★</span></div><p>인터넷 약정이 끝나서 이곳저곳 알아봤는데 여기가 제일 자세히 알려주시면서 친절하시더라구요~ 지원금도 다른 곳에 비해 잘 챙겨주시고요!! 당일 바로 신청하고 이틀 뒤 설치 완료!!</p></div></div>
+      <div class="rv"><img src="images/review-new-6.webp" alt="한** 고객님 설치 사진"><div class="bub"><div class="rh"><b>한** 고객님</b><span class="st" aria-label="별점 5점">★★★★★</span></div><p>상담응대가 굉장히 빠르고 다른 곳보다 사은품이라던지 혜택이 훨씬 좋습니다. 당일예약 당일설치까지 완료되었습니다. 굿.</p></div></div>
+      <div class="rv"><img src="images/review-new-5.webp" alt="육** 고객님 설치 사진"><div class="bub"><div class="rh"><b>육** 고객님</b><span class="st" aria-label="별점 5점">★★★★★</span></div><p>인터넷 티비 설치했는데 기사님도 친절하게 응대해주시고 빨리 해주셔서 너무 만족스럽고 인터넷도 잘돼서 만족스러워요. 나중에 지인들도 추천해줄려구요</p></div></div>
+    </div>
   </div></section>
 
   <!-- 6. 절차 -->
-  <section class="sec"><div class="wrap narrow">
-    <p class="eyebrow">신청 절차</p>
-    <h2 class="h2">신청부터 지원금까지<br>4단계로 끝!</h2>
-    <div class="steps">
-      <div class="step"><i>1</i><div><b>이름·연락처 남기기</b><span>최소한의 정보만 받아요.</span></div></div>
-      <div class="step"><i>2</i><div><b>상담사 연락</b><span>신청 순서대로 빠르게 연락드려요.</span></div></div>
-      <div class="step"><i>3</i><div><b>조건 비교와 설치 예약</b><span>통신사별 조건을 비교하고 설치 일정을 잡아요.</span></div></div>
-      <div class="step"><i>4</i><div><b>설치 당일 지원금 수령</b><span>개통이 확인되면 바로 입금해 드려요.</span></div></div>
+  <section class="sec flow"><div class="wrap flow-grid">
+    <div class="flow-hd">
+      <p class="eyebrow">신청 절차</p>
+      <h2 class="h2">신청부터 지원금까지<br>4단계로 끝!</h2>
+      <ul class="flow-ck"><li>복잡한 서류 없이</li><li>이름과 연락처만 남기면</li><li>나머지는 올픽이 다 챙겨드려요</li></ul>
+    </div>
+    <div class="flow-list">
+        <div class="fs"><b class="no">STEP 1</b><i><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="5" fill="#4f93fa"/><rect x="13" y="10" width="22" height="28" rx="2" fill="#fff"/><path d="M17 17h14M17 22h14M17 27h9" stroke="#c9dcfb" stroke-width="2.5" stroke-linecap="round"/><path d="M38 20a3 3 0 0 1 4 4L30 36l-5 1.5 1.5-5z" fill="#ffc64d"/></svg></i><div><b>이름·연락처 남기기</b><span>최소한의 정보만 받아요</span></div></div>
+        <div class="fs"><b class="no">STEP 2</b><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 26v-3a15 15 0 0 1 30 0v3" fill="none" stroke="#8b7cf6" stroke-width="4.5" stroke-linecap="round"/><rect x="5" y="24" width="10" height="15" rx="4" fill="#a493ff"/><rect x="33" y="24" width="10" height="15" rx="4" fill="#a493ff"/><path d="M38 39c0 4-4 6-10 6" fill="none" stroke="#8b7cf6" stroke-width="3" stroke-linecap="round"/><rect x="23" y="42" width="7" height="5" rx="2.5" fill="#6d5ce8"/></svg></i><div><b>상담사 연락</b><span>신청 순서대로 빠르게 연락드려요</span></div></div>
+        <div class="fs"><b class="no">STEP 3</b><i><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="32" height="32" rx="5" fill="#4f93fa"/><path d="M6 14a5 5 0 0 1 5-5h22a5 5 0 0 1 5 5v4H6z" fill="#2f7cf6"/><rect x="10" y="21" width="24" height="16" rx="2.5" fill="#fff"/><rect x="13" y="4" width="4.5" height="10" rx="2.25" fill="#1f5fd1"/><rect x="26.5" y="4" width="4.5" height="10" rx="2.25" fill="#1f5fd1"/><path d="M14 26h6M14 31h4" stroke="#c9dcfb" stroke-width="2.5" stroke-linecap="round"/></svg></i><div><b>조건 비교·설치 예약</b><span>원하는 날로 일정을 잡아요</span></div></div>
+        <div class="fs last"><b class="no">STEP 4</b><i><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#ffc64d"/><circle cx="24" cy="24" r="14" fill="#ffd96b" stroke="#e8952a" stroke-width="2"/><text x="24" y="31" text-anchor="middle" font-size="18" font-weight="900" fill="#c27400" font-family="sans-serif">₩</text></svg></i><div><b>설치 당일 지원금 입금</b><span>개통 확인 후 당일 입금해드려요</span></div></div>
     </div>
   </div></section>
 
   <!-- 7. FAQ -->
-  <section class="sec faq" style="padding-top:8px"><div class="wrap narrow">
+  <section class="sec faq"><div class="wrap">
     <p class="eyebrow">자주 묻는 질문</p>
-    <h2 class="h2">궁금한 점을 확인해 보세요</h2>
-    <details><summary>상담만 받아 봐도 되나요?</summary><p>네, 상담은 무료이고 가입 의무도 없어요. 조건과 지원금을 비교해 보시고 결정하시면 됩니다.</p></details>
-    <details><summary>지원금은 언제 받나요?</summary><p>설치와 개통이 확인되면 설치 당일 가입자 본인 명의 계좌로 입금해 드려요.</p></details>
-    <details><summary>신청하면 언제 연락이 오나요?</summary><p>운영 시간(오전 9시 ~ 오후 8시) 중에는 신청 순서대로 빠르게 연락드려요. 급하시면 1800-9774로 전화 주세요.</p></details>
-    <details><summary>어떤 통신사를 비교해 주나요?</summary><p>KT, LG U+, SK브로드밴드, LG헬로비전, KT스카이라이프 5개 통신사를 비교해 드려요.</p></details>
-    <details><summary>지원금은 누구나 같은 금액인가요?</summary><p>통신사, 속도, TV 여부, 휴대폰 결합 조건에 따라 달라져요. 상담 시 고객님 조건에서 받을 수 있는 최대 금액을 안내해 드려요.</p></details>
+    <h2 class="h2">신청 전 궁금한 점,<br class="mo-only"> 미리 확인해보세요</h2>
+    <div class="chat">
+      <div class="qa"><p class="ask">상담만 받고 가입 안 해도 되나요?</p><div class="ans"><span class="av">올픽</span><p>네, 상담은 무료이고 가입 의무도 없어요. 조건과 지원금을 비교해 보시고 결정하시면 됩니다.</p></div></div>
+      <div class="qa"><p class="ask">지원금은 언제, 어떻게 들어오나요?</p><div class="ans"><span class="av">올픽</span><p>설치와 개통이 확인되면 설치 당일 가입자 본인 명의 계좌로 입금해 드려요.</p></div></div>
+      <div class="qa"><p class="ask">현금을 받으면 월 요금이 비싸지나요?</p><div class="ans"><span class="av">올픽</span><p>아니요. 월 요금은 통신사 본사가 정한 금액이라 지원금을 받아도 달라지지 않아요.</p></div></div>
+      <div class="qa"><p class="ask">지원금은 모두 똑같이 받나요?</p><div class="ans"><span class="av">올픽</span><p>통신사, 속도, TV 여부, 휴대폰 결합 조건에 따라 달라져요. 상담 시 고객님 조건에서 받을 수 있는 최대 금액을 안내해 드려요.</p></div></div>
+    </div>
+  </div></section>
+
+  <!-- 8. 마지막 신청 -->
+  <section class="sec endcta"><div class="wrap">
+    <div class="end-v" id="consult2">
+      <div class="end-hd">
+        <h2 class="end-h">내 최대 지원금,<br><em>지금 바로</em> 확인하세요!</h2>
+        <p class="end-s">상담만 받아도 괜찮아요.<br>가입은 비교해 보고 결정하세요.</p>
+      </div>
+      <div class="end-f">
+        <label class="end-l" for="g-name">이름</label>
+        <input type="text" id="g-name" autocomplete="name" maxlength="20" placeholder="이름을 입력해 주세요">
+        <label class="end-l" for="g-tel">연락처</label>
+        <input type="tel" id="g-tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000">
+        <div class="agree">
+          <label><input type="checkbox" id="a2" checked><span><b>(필수)</b> 개인정보의 수집 및 이용</span> <a data-t="t2">보기</a></label>
+          <div class="terms" id="t2">수집 항목: 이름, 연락처<br>이용 목적: 인터넷·TV 가입 상담 및 혜택 안내<br>보유 기간: 상담 완료 후 지체 없이 파기 (관계 법령에 따라 보관이 필요한 경우 해당 기간)<br>동의를 거부할 수 있으나, 거부 시 상담이 어렵습니다.</div>
+        </div>
+        <div class="err" id="g-err"></div>
+        <button type="button" class="end-btn" id="g-submit">최대 지원금 확인하기 →</button>
+      </div>
+    </div>
   </div></section>
 
   <footer class="foot"><div class="wrap">
     <b>올픽</b>
-    상호: 에이엘네트웍스 | 대표번호 1800-9774<br>
-    사업자등록번호: 834-23-02069 | 통신판매업신고번호: 제2026-수원팔달-0488호<br>
-    주소: 경기도 수원시 팔달구 경수대로 507번길 12-4, 2층
+    <p>상호명 : 에이엘네트웍스</p>
+    <p>사업자등록번호: 834-23-02069<span class="foot-sep"> | </span><br class="mo-only">통신판매업신고번호: 제2026-수원팔달-0488호</p>
+    <p>주소: 경기도 수원시 팔달구 경수대로 507번길 12-4, 2층</p>
   </div></footer>
 </div>
 
@@ -382,11 +644,12 @@
   var $ = function (id) { return document.getElementById(id); };
   // 신청 폼이 화면에 보이면 하단 고정 버튼 숨김
   try { new IntersectionObserver(function (es) { document.querySelector('.sticky').classList.toggle('hide', es[0].isIntersecting); }, { threshold: 0.35 }).observe($('consult')); } catch (e) {}
+  try { new IntersectionObserver(function (es) { document.querySelector('.sticky').classList.toggle('hide2', es[0].isIntersecting); }, { threshold: 0.35 }).observe($('consult2')); } catch (e) {}
   var digits = function (v) { return String(v || '').replace(/[^0-9]/g, ''); };
-  $('f-tel').addEventListener('input', function () {
+  ['f-tel','g-tel'].forEach(function (id) { $(id).addEventListener('input', function () {
     var d = digits(this.value).slice(0, 11);
     this.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + '-' + d.slice(3) : d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4);
-  });
+  }); });
   document.querySelectorAll('[data-t]').forEach(function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); $(a.getAttribute('data-t')).classList.toggle('open'); });
   });
@@ -399,27 +662,41 @@
   });
 
   var sending = false;
-  $('f-submit').addEventListener('click', function () {
-    var err = $('f-err'), btn = this;
-    var name = $('f-name').value.trim(), tel = digits($('f-tel').value);
+  function wire(p, ag) {
+  $(p + '-submit').addEventListener('click', function () {
+    var err = $(p + '-err'), btn = this, label = btn.textContent;
+    var name = $(p + '-name').value.trim(), tel = digits($(p + '-tel').value);
     if (sending) return;
     if (!name) { err.textContent = '이름을 입력해주세요.'; return; }
     if (!/^01[016789][0-9]{7,8}$/.test(tel)) { err.textContent = '휴대폰 번호를 정확히 입력해주세요.'; return; }
-    if (!$('a1').checked) { err.textContent = '(필수) 개인정보 수집 및 이용에 동의해주세요.'; return; }
+    if (!$(ag).checked) { err.textContent = '(필수) 개인정보 수집 및 이용에 동의해주세요.'; return; }
     err.textContent = '';
     sending = true; btn.disabled = true; btn.textContent = '접수 중...';
-    import(new URL('firebase-boards.js?v=20261112b', document.baseURI).href).then(function (fb) {
-      return fb.addConsult({ name: name, phone: tel, source: '랜딩페이지', memo: '마케팅 수신 동의: ' + ($('a2').checked ? '예' : '아니요') });
+    import(new URL('firebase-boards.js?v=20261130a', document.baseURI).href).then(function (fb) {
+      return fb.addConsult({ name: name, phone: tel, source: '랜딩페이지' });
     }).then(function () {
       try { if (window.gtag) gtag('event', 'generate_lead', { method: 'landing' }); } catch (e) {}
       alert('상담 신청이 접수되었습니다.\n빠르게 연락드리겠습니다.');
-      $('f-name').value = ''; $('f-tel').value = '';
+      $(p + '-name').value = ''; $(p + '-tel').value = '';
     }).catch(function (e) {
       console.error('landing consult', e);
       err.textContent = '접수 중 문제가 생겼어요. 다시 시도하시거나 1800-9774로 전화 주세요.';
-    }).then(function () { sending = false; btn.disabled = false; btn.textContent = '최대 지원금 확인하기'; });
+    }).then(function () { sending = false; btn.disabled = false; btn.textContent = label; });
   });
+  }
+  wire('f', 'a1'); wire('g', 'a2');
 })();
+</script>
+<!-- 네이버 광고 공통 스크립트 -->
+<script type="text/javascript" src="//wcs.naver.net/wcslog.js"></script>
+<script type="text/javascript">
+if (!wcs_add) var wcs_add={};
+wcs_add["wa"] = "s_5690b1882884";
+if (!_nasa) var _nasa={};
+if(window.wcs){
+wcs.inflow();
+wcs_do();
+}
 </script>
 </body>
 </html>

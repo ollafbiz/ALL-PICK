@@ -140,6 +140,15 @@ export async function addConsult(payload) {
     }).catch(e => console.warn('mail api', e));
   } catch (e) { console.warn('mail api', e); }
 
+  // 네이버 광고 전환(상담 신청 = lead)
+  try {
+    if (window.wcs) {
+      if (!window.wcs_add) window.wcs_add = {};
+      window.wcs_add['wa'] = 's_5690b1882884';
+      window.wcs.trans({ type: 'lead' });
+    }
+  } catch (e) { console.warn('naver conv', e); }
+
   // 2) Firestore 저장 (allpick-43f78). 최대 8초만 기다리고, 이후엔 SDK가 재시도
   const { fs, db } = await load();
   const write = fs.addDoc(fs.collection(db, 'consultations'), Object.assign({}, data, { createdAt: fs.serverTimestamp() }));
