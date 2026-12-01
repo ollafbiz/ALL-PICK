@@ -149,6 +149,16 @@ export async function addConsult(payload) {
     }
   } catch (e) { console.warn('naver conv', e); }
 
+  // 구글 광고 전환(상담 신청)
+  try {
+    if (window.gtag) {
+      window.gtag('event', 'conversion', {
+        send_to: 'AW-18370404531/L2ZxCK3CsuEcELPB2LdE',
+        transaction_id: Date.now() + '-' + phone.slice(-4)
+      });
+    }
+  } catch (e) { console.warn('google conv', e); }
+
   // 2) Firestore 저장 (allpick-43f78). 최대 8초만 기다리고, 이후엔 SDK가 재시도
   const { fs, db } = await load();
   const write = fs.addDoc(fs.collection(db, 'consultations'), Object.assign({}, data, { createdAt: fs.serverTimestamp() }));
