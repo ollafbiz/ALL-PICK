@@ -1,6 +1,9 @@
 // 올픽 AI 3초 견적 — 채팅형 견적 위젯
 // 요금·지원금은 사이트의 요금표(window.__AP)로 계산하고, 상담 접수는 firebase-boards.js의 addConsult를 그대로 사용
 (function () {
+  // AI 3초 견적 숨김: 다시 쓰려면 아래 값을 true로 바꾸면 됩니다 (코드는 그대로 둠)
+  const AI_ENABLED = false;
+  if (!AI_ENABLED) return;
   if (window.__apqLoaded) return;
   window.__apqLoaded = true;
 
