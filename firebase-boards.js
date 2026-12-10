@@ -100,6 +100,8 @@ function tracking(k) {
 
 const CARRIER_NAME = { 'KT': 'KT', 'LG': 'LGU+', 'LG U+': 'LGU+', 'LGU+': 'LGU+', 'LG유플러스': 'LGU+', 'SK': 'SK', 'SKB': 'SK', 'SK브로드밴드': 'SK', 'LG헬로비전': '헬로비전', '헬로비전': '헬로비전', 'KT스카이라이프': '스카이라이프', '스카이라이프': '스카이라이프' };
 
+// 상담 접수. 서버(Firestore) 저장이 확인되면 문서 id를 돌려줌.
+// 15초 안에 확인이 안 되면 'queued' (SDK가 뒤에서 계속 재시도), 저장 실패면 에러.
 export async function addConsult(payload) {
   const phone = String(payload.phone || '').replace(/[^0-9]/g, '');
   if (!/^01[016789][0-9]{7,8}$/.test(phone)) throw new Error('invalid phone');
@@ -134,7 +136,7 @@ export async function addConsult(payload) {
     oppref: tracking('oppref')
   };
 
-  // 1) 메일 알림 + 사무실 서버 전달 (기존과 동일, 병렬 실행·keepalive)
+  // 1) 메일 알림 (병렬 실행·keepalive)
   try {
     const office = {
       phoneHyphen: phone.replace(/(\d{3})(\d{3,4})(\d{4})/, '$1-$2-$3'),
@@ -161,12 +163,33 @@ export async function addConsult(payload) {
     }
   } catch (e) { console.warn('naver conv', e); }
 
-  // 구글 광고 전환(상담 신청)
+  // 2) Firestore 저장 (allpick-43f78). 구글 전환·ALADMIN 기록은 저장이 확인된 뒤
+  //    화면에 완료 안내가 뜰 때 reportConsultConversion()으로 따로 보냄
+  const { fs, db } = await load();
+  const write = fs.addDoc(fs.collection(db, 'consultations'), Object.assign({}, data, { createdAt: fs.serverTimestamp() }));
+  write.catch(e => console.error('consultations write', e && e.code, e && e.message));
+  return await Promise.race([
+    write.then(ref => ref.id),
+    new Promise(r => setTimeout(() => r('queued'), 15000))
+  ]);
+}
+
+// ===== 상담 접수 완료 전환 (구글 광고 + ALADMIN '상담신청') =====
+// 저장이 확인된 접수(id)마다 딱 1번만 실행. 같은 id로 다시 불러도(중복 클릭·재시도) 무시됨.
+const GOOGLE_CONV = 'AW-18370404531/065zCPTOmskdELPB2LdE';
+const _sentConv = {};
+export function reportConsultConversion(id, formType) {
+  if (!id || id === 'queued') return false;
+  const key = 'ap_conv_' + id;
+  try { if (_sentConv[key] || sessionStorage.getItem(key)) return false; } catch (e) { if (_sentConv[key]) return false; }
+  _sentConv[key] = 1;
+  try { sessionStorage.setItem(key, '1'); } catch (e) {}
+
+  // 구글 광고 전환
   try {
     window.dataLayer = window.dataLayer || [];
     if (!window.gtag) window.gtag = function () { window.dataLayer.push(arguments); };
-    // 구글 광고 태그가 아직 없으면 불러와서 설정
-    if (!document.querySelector('script[src*="gtag/js?id=AW-18370404531"]')) {
+    if (!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
       const g = document.createElement('script');
       g.async = true;
       g.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18370404531';
@@ -174,22 +197,14 @@ export async function addConsult(payload) {
       window.gtag('js', new Date());
       window.gtag('config', 'AW-18370404531');
     }
-    window.gtag('event', 'conversion', {
-      send_to: 'AW-18370404531/L2ZxCK3CsuEcELPB2LdE',
-      transaction_id: Date.now() + '-' + phone.slice(-4)
-    });
+    window.gtag('event', 'conversion', { send_to: GOOGLE_CONV, transaction_id: id });
   } catch (e) { console.warn('google conv', e); }
 
-  // ChatGPT(OpenAI) 광고 전환: 픽셀 코드를 받으면 여기에 추가 (oppref는 위 data에 이미 저장됨)
-
-  // 2) Firestore 저장 (allpick-43f78). 최대 8초만 기다리고, 이후엔 SDK가 재시도
-  const { fs, db } = await load();
-  const write = fs.addDoc(fs.collection(db, 'consultations'), Object.assign({}, data, { createdAt: fs.serverTimestamp() }));
-  write.catch(e => console.error('consultations write', e && e.code, e && e.message));
-  return await Promise.race([
-    write.then(ref => ref.id),
-    new Promise(r => setTimeout(() => r('queued'), 8000))
-  ]);
+  // ALADMIN 상담신청 (대시보드는 phone 이 아닌 전환 이름을 '상담신청'으로 집계)
+  try {
+    if (window.aladmin && window.aladmin.track) window.aladmin.track('consult_submit', { form: String(formType || ''), id: id });
+  } catch (e) { console.warn('aladmin conv', e); }
+  return true;
 }
 
 export async function bumpViews(name, id, current) {

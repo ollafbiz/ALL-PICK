@@ -4293,7 +4293,7 @@ class Component extends DCLogic {
       this.syncFirestore();
     }).catch(e => console.error('review seed', e && e.message, e));
 
-    import(new URL('firebase-boards.js?v=20261210a', document.baseURI).href).then(fb => {
+    import(new URL('firebase-boards.js?v=20261210b', document.baseURI).href).then(fb => {
       this._fb = fb;
       fb.watchAuth(u => this.setState({ authUser: u })).catch(() => {});
     }).catch(e => console.error('firebase load', e));
@@ -4339,20 +4339,26 @@ class Component extends DCLogic {
   }
 
   submitConsult(payload, okMsg) {
-    const done = () => { if (okMsg) alert(okMsg); };
-    const fail = (e) => { console.error('consult', e); alert(e && e.message === 'invalid phone' ? '휴대폰 번호를 정확히 입력해주세요. (예: 010-1234-5678)' : '접수 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.'); };
+    const fail = (e) => { console.error('consult', e); alert(e && e.message === 'invalid phone' ? '휴대폰 번호를 정확히 입력해주세요. (예: 010-1234-5678)' : '접수 중 오류가 발생했습니다. 잠시 후 다시 시도하시거나 1800-9774로 전화 주세요.'); };
     const digitsOnly = String(payload.phone || '').replace(/[^0-9]/g, '');
     if (!/^01[016789][0-9]{7,8}$/.test(digitsOnly)) { fail(new Error('invalid phone')); return; }
-    done();
+    // 접수 중 중복 클릭 방지
+    if (this._consultBusy) return;
+    this._consultBusy = true;
     if (!payload.sel) payload = Object.assign({}, payload, { sel: this.selectionFields() });
-    const run = (fb) => fb.addConsult(payload).catch(e => console.error('consult', e));
+    // 저장이 확인된 뒤에만 완료 안내 + 전환(구글 광고·ALADMIN). 저장 실패면 오류 안내만.
+    const run = (fb) => fb.addConsult(payload).then(id => {
+      this._consultBusy = false;
+      if (fb.reportConsultConversion) fb.reportConsultConversion(id, payload.source);
+      if (okMsg) setTimeout(() => alert(okMsg), 300);
+    }).catch(e => { this._consultBusy = false; fail(e); });
     if (this._fb && this._fb.addConsult) { run(this._fb); return; }
-    import(new URL('firebase-boards.js?v=20261210a', document.baseURI).href).then(fb => { this._fb = fb; run(fb); }).catch(fail);
+    import(new URL('firebase-boards.js?v=20261210b', document.baseURI).href).then(fb => { this._fb = fb; run(fb); }).catch(e => { this._consultBusy = false; fail(e); });
   }
 
   syncFirestore() {
     if (!this._fb) {
-      import(new URL('firebase-boards.js?v=20261210a', document.baseURI).href).then(fb => { this._fb = fb; this.syncFirestore(); }).catch(() => {});
+      import(new URL('firebase-boards.js?v=20261210b', document.baseURI).href).then(fb => { this._fb = fb; this.syncFirestore(); }).catch(() => {});
       return;
     }
     const norm = (o, kind) => ({
