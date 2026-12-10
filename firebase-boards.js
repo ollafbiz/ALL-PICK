@@ -79,16 +79,23 @@ export async function addEntry(name, payload) {
 
 // ===== 상담 접수: allpick-43f78 (default) DB의 'consultations'에 저장 =====
 // 광고 클릭값은 첫 방문 주소에만 붙으므로 처음 본 값을 기억해 둠
-const TRACK_KEYS = ['utm_source', 'nclid', 'gclid'];
+// oppref = ChatGPT(OpenAI) 광고 클릭 ID (구글 gclid와 같은 역할, 광고가 자동으로 붙임)
+const TRACK_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'nclid', 'gclid', 'oppref'];
 function remember() {
   try {
     const qs = new URLSearchParams(location.search);
-    TRACK_KEYS.forEach(k => { const v = qs.get(k); if (v) sessionStorage.setItem('ap_' + k, v.slice(0, 200)); });
+    // 새 광고로 들어오면 이전 광고의 값이 섞이지 않게 한 번에 교체
+    if (!TRACK_KEYS.some(k => qs.get(k))) return;
+    TRACK_KEYS.forEach(k => {
+      const v = qs.get(k);
+      if (v) sessionStorage.setItem('ap_' + k, v.slice(0, 200));
+      else sessionStorage.removeItem('ap_' + k);
+    });
   } catch (e) {}
 }
 remember();
 function tracking(k) {
-  try { return new URLSearchParams(location.search).get(k) || sessionStorage.getItem('ap_' + k) || ''; } catch (e) { return ''; }
+  try { return (new URLSearchParams(location.search).get(k) || sessionStorage.getItem('ap_' + k) || '').slice(0, 200); } catch (e) { return ''; }
 }
 
 const CARRIER_NAME = { 'KT': 'KT', 'LG': 'LGU+', 'LG U+': 'LGU+', 'LGU+': 'LGU+', 'LG유플러스': 'LGU+', 'SK': 'SK', 'SKB': 'SK', 'SK브로드밴드': 'SK', 'LG헬로비전': '헬로비전', '헬로비전': '헬로비전', 'KT스카이라이프': '스카이라이프', '스카이라이프': '스카이라이프' };
@@ -118,8 +125,13 @@ export async function addConsult(payload) {
     pageUrl: s(location.href, 500),
     referrer: s(document.referrer, 500),
     utm_source: tracking('utm_source'),
+    utm_medium: tracking('utm_medium'),
+    utm_campaign: tracking('utm_campaign'),
+    utm_content: tracking('utm_content'),
+    utm_term: tracking('utm_term'),
     nclid: tracking('nclid'),
-    gclid: tracking('gclid')
+    gclid: tracking('gclid'),
+    oppref: tracking('oppref')
   };
 
   // 1) 메일 알림 + 사무실 서버 전달 (기존과 동일, 병렬 실행·keepalive)
@@ -167,6 +179,8 @@ export async function addConsult(payload) {
       transaction_id: Date.now() + '-' + phone.slice(-4)
     });
   } catch (e) { console.warn('google conv', e); }
+
+  // ChatGPT(OpenAI) 광고 전환: 픽셀 코드를 받으면 여기에 추가 (oppref는 위 data에 이미 저장됨)
 
   // 2) Firestore 저장 (allpick-43f78). 최대 8초만 기다리고, 이후엔 SDK가 재시도
   const { fs, db } = await load();

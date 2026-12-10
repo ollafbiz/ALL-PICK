@@ -13,6 +13,8 @@ async function sendMail(b, phoneHyphen) {
     ['통신사', b.carrier || '-'], ['선택 상품', b.serviceDetail || b.interest || '-'], ['문의 내용', b.memo || b.message || '(없음)'],
     ['첫유입검색어', b.firstKeyword || '-'], ['첫유입경로', b.firstSource || '-'],
     ['유입 페이지', b.pageUrl], ['이전 페이지', b.referrer || '-'], ['utm_source', b.utm_source || '-'],
+    ['utm_medium', b.utm_medium || '-'], ['utm_campaign', b.utm_campaign || '-'], ['utm_content', b.utm_content || '-'],
+    ['ChatGPT 광고 클릭(oppref)', b.oppref || '-'],
     ['접수 시각', new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' })]
   ];
   const html = `<div style="font-family:sans-serif"><h2 style="margin:0 0 14px;font-size:18px">올픽 상담 접수</h2><table style="border-collapse:collapse;font-size:14px">${rows.map(r => `<tr><td style="padding:7px 16px 7px 0;color:#64748b;white-space:nowrap;vertical-align:top">${r[0]}</td><td style="padding:7px 0;font-weight:600">${esc(r[1]).replace(/\n/g, '<br>')}</td></tr>`).join('')}</table></div>`;
