@@ -454,9 +454,151 @@
     .foot { padding: 32px 24px; }
   }
   .sticky .in { max-width: 480px; margin: 0 auto; padding: 12px 16px 16px; background: linear-gradient(180deg, rgba(255,255,255,0), #fff 40%); pointer-events: auto; }
+
+  /* 상단 헤더 (홈페이지와 동일) */
+  .lp-hd { background: #fff; border-bottom: 1px solid #eef1f6; position: relative; z-index: 60; }
+  .lp-hd .w { width: min(1080px, calc(100% - 56px)); margin: 0 auto; }
+  .lp-util { height: 34px; display: flex; align-items: center; justify-content: flex-end; gap: 18px; border-bottom: 1px solid #f1f3f7; }
+  .lp-util a { font-size: 13px; font-weight: 500; color: #64748b; text-decoration: none; }
+  .lp-main { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .lp-left { display: flex; align-items: center; gap: 48px; }
+  .lp-left .brand img { height: 34.5px; width: auto; display: block; }
+  .lp-nav { display: flex; align-items: center; gap: 30px; }
+  .lp-nav a { outline: none; border: 0; -webkit-tap-highlight-color: transparent; font-size: 16px; font-weight: 700; color: #111827; text-decoration: none; white-space: nowrap; }
+  .lp-nav a:hover { color: #2563eb; }
+  .lp-right { display: flex; align-items: center; gap: 10px; }
+  .lp-home { display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 16px; border: 1.5px solid #2563eb; border-radius: 999px; color: #2563eb; background: #fff; font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .lp-home:hover { background: #eff4ff; }
+  .lp-home svg { width: 15px; height: 15px; }
+  .lp-nav .lp-home.mo { display: none; }
+  .lp-call { display: flex; align-items: center; gap: 8px; color: #fff; font-weight: 800; font-size: 18px; letter-spacing: .2px; text-decoration: none; background: #2563eb; padding: 9px 20px; border-radius: 999px; white-space: nowrap; }
+  .lp-call:hover { background: #1d4ed8; }
+  .lp-call svg { width: 19px; height: 19px; }
+  /* 우측 상담 배너 (홈페이지와 동일, PC 전용) */
+  .lp-side { position: fixed; top: 50%; right: 0; transform: translateY(-50%); z-index: 65; display: flex; align-items: center; word-break: keep-all; }
+  .lp-side .tg { position: absolute; left: -24px; width: 24px; height: 44px; background: #fff; border: 1px solid #e9ecf1; border-right: none; border-radius: 8px 0 0 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: -4px 4px 12px rgba(0,0,0,.04); color: #697386; padding: 0; }
+  .lp-side .tg svg { width: 20px; height: 20px; }
+  .lp-side .op { position: relative; width: 212px; box-sizing: border-box; background: #fff; border-radius: 12px 0 0 12px; padding: 38px 16px 20px; margin-top: 30px; box-shadow: 0 10px 32px rgba(15,23,42,.08); border: 1px solid #e9ecf1; border-right: none; display: flex; flex-direction: column; }
+  .lp-side .hs { position: absolute; top: -30px; left: 0; right: 0; display: flex; justify-content: center; pointer-events: none; filter: drop-shadow(0 8px 12px rgba(65,103,246,.30)); }
+  .lp-side h4 { margin: 0 0 16px; font-size: 18px; font-weight: 700; color: #111827; letter-spacing: -.6px; line-height: 1.35; white-space: nowrap; }
+  .lp-side h4 span { color: #4167f6; }
+  .lp-side .bs { display: flex; flex-direction: column; gap: 6px; }
+  .lp-side .b { width: 100%; display: flex; align-items: center; gap: 10px; border: none; padding: 12px 12px 12px 13px; border-radius: 8px; cursor: pointer; text-align: left; font-family: inherit; }
+  .lp-side .b > span { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+  .lp-side .b small { font-size: 11px; font-weight: 400; letter-spacing: -.3px; }
+  .lp-side .b b { font-size: 14.5px; font-weight: 700; letter-spacing: -.4px; }
+  .lp-side .b svg { width: 14px; height: 14px; flex-shrink: 0; opacity: .8; }
+  .lp-side .b.sub { background: #4167f6; color: #fff; } .lp-side .b.sub:hover { background: #3557e0; } .lp-side .b.sub small { color: rgba(255,255,255,.82); }
+  .lp-side .b.kk { background: #fee500; color: #191919; } .lp-side .b.kk:hover { background: #f5dc00; } .lp-side .b.kk small { color: rgba(25,25,25,.7); }
+  .lp-side .cc { margin-top: 18px; padding-top: 16px; border-top: 1px solid #eceff3; display: flex; flex-direction: column; gap: 3px; }
+  .lp-side .cc span { font-size: 11.5px; font-weight: 500; color: #6b7280; letter-spacing: -.3px; }
+  .lp-side .cc a { font-size: 22px; font-weight: 800; color: #1a3cbb; letter-spacing: -.2px; line-height: 1.25; text-decoration: none; }
+  .lp-side .cc em { font-style: normal; font-size: 11px; color: #9aa3af; letter-spacing: -.3px; }
+  .lp-side .mn { display: none; width: 60px; box-sizing: border-box; background: #fff; border-radius: 10px 0 0 10px; padding: 12px 10px; box-shadow: 0 10px 32px rgba(15,23,42,.08); border: 1px solid #e9ecf1; border-right: none; flex-direction: column; gap: 8px; }
+  .lp-side .mn > * { width: 40px; height: 40px; border: none; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+  .lp-side.closed .op { display: none; } .lp-side.closed .mn { display: flex; }
+  /* 하단 대표번호 띠 + 푸터 (홈페이지와 동일) */
+  .cband { background: linear-gradient(100deg, #f3f7ff 0%, #e8f0ff 55%, #dce7ff 100%); border-top: 1px solid #e0e8f6; }
+  .cb-in { width: min(1080px, calc(100% - 56px)); margin: 0 auto; padding: 56px 0; box-sizing: border-box; position: relative; min-height: 200px; display: flex; align-items: center; word-break: keep-all; }
+  .cb-tx { position: relative; z-index: 1; min-width: 0; }
+  .cb-h { font-size: 24px; font-weight: 700; color: #111827; letter-spacing: -.7px; line-height: 1.4; }
+  .cb-s { margin: 6px 0 22px; font-size: 14.5px; color: #4b5563; letter-spacing: -.3px; }
+  .cb-l { font-size: 14px; font-weight: 600; color: #6b7280; margin-bottom: 6px; }
+  .cb-num { display: block; font-size: 40px; font-weight: 800; color: #1a3cbb; letter-spacing: -.8px; line-height: 1.15; text-decoration: none; }
+  .cb-t { margin-top: 8px; font-size: 14.5px; color: #4b5563; }
+  .cb-call { display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; background: #1a3cbb; color: #fff; padding: 15px 24px; border-radius: 10px; font-size: 15.5px; font-weight: 700; letter-spacing: -.3px; text-decoration: none; }
+  .cb-call:hover { background: #15319c; }
+  .cb-ill { position: absolute; right: 0; bottom: 0; width: 34%; max-width: 300px; height: auto; display: block; pointer-events: none; }
+  .sfoot { background: #f3f5f8; border-top: 1px solid #e4e8ee; padding: 36px 0 28px; }
+  .sf-in { width: min(1080px, calc(100% - 56px)); margin: 0 auto; font-size: 12px; line-height: 1.7; color: #64748b; }
+  .sf-in p { margin: 0 0 4px; word-break: keep-all; }
+  .sf-in a { color: inherit; text-decoration: none; }
+  .sf-in p a { font-weight: 800; }
+  .sf-logo img { height: 24px; width: auto; display: block; filter: grayscale(1); opacity: .5; margin-bottom: 8px; }
+  .sf-bt { margin-top: 16px; padding-top: 14px; border-top: 1px solid #e2e6ec; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; color: #aab2be; }
+  .sf-lk { display: flex; gap: 8px; }
+  .sf-lk a { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border: 1px solid #cbd5e1; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: #aab2be; background: #fff; }
+  .sf-lk a:hover { border-color: #2563eb; color: #2563eb; }
+  .sf-cp { line-height: 1.7; }
+  @media (max-width: 899px) {
+    .cb-in { width: calc(100% - 40px); padding: 36px 0 40px; min-height: 0; }
+    .cb-h { font-size: 19px; }
+    .cb-s { font-size: 13px; margin-bottom: 16px; }
+    .cb-l { font-size: 12.5px; }
+    .cb-num { font-size: 32px; }
+    .cb-t { font-size: 13px; }
+    .cb-call { margin-top: 18px; padding: 13px 20px; font-size: 15px; }
+    .cb-ill { width: 36%; max-width: 150px; }
+    .sf-in { width: calc(100% - 40px); font-size: 11.5px; color: #8b95a1; }
+    .sfoot { padding: 28px 0 20px; background: #eef1f5; }
+    .sf-bt { flex-direction: column; margin-top: 12px; padding-top: 12px; }
+  }
+  /* 하단 고정 상담 배너 */
+  .lp-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; background: #374256; color: #fff; box-shadow: 0 -8px 24px rgba(15,23,42,.18); }
+  .lp-bar .w { max-width: 1240px; margin: 0 auto; height: 84px; padding: 0 20px; display: flex; align-items: center; justify-content: center; gap: 16px; position: relative; }
+  .lp-bar .bph { display: flex; align-items: center; gap: 12px; padding-right: 30px; margin-right: 14px; border-right: 1px solid rgba(255,255,255,.14); color: #fff; text-decoration: none; }
+  .lp-bar .bph i { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #1d4ed8); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 4px rgba(59,130,246,.22); flex-shrink: 0; }
+  .lp-bar .bph i svg { width: 22px; height: 22px; color: #fff; }
+  .lp-bar .bph b { display: block; font-size: 27px; font-weight: 800; letter-spacing: -.4px; line-height: 1.1; }
+  .lp-bar .bph small { display: block; font-size: 12.5px; opacity: .78; margin-top: 3px; }
+  .lp-bar .bip { position: relative; }
+  .lp-bar .bip svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; color: rgba(255,255,255,.5); pointer-events: none; }
+  .lp-bar input[type=tel] { width: 260px; height: 44px; box-sizing: border-box; padding: 0 14px 0 42px; border-radius: 8px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.1); color: #fff; font-family: inherit; font-size: 15px; outline: none; }
+  .lp-bar input[type=tel]::placeholder { color: rgba(255,255,255,.5); }
+  .lp-bar input[type=tel]:focus { border-color: #60a5fa; }
+  .lp-bar .bbt { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 30px; border: 0; border-radius: 8px; background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #fff; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap; box-shadow: 0 6px 16px rgba(37,99,235,.35); }
+  .lp-bar .bbt:disabled { opacity: .7; }
+  .lp-bar .bag { display: flex; align-items: center; gap: 8px; font-size: 13px; white-space: nowrap; margin-left: 10px; }
+  .lp-bar .bag label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+  .lp-bar .bag input { width: 17px; height: 17px; margin: 0; accent-color: #3b82f6; }
+  .lp-bar .bag button { background: none; border: 1px solid rgba(255,255,255,.35); color: #fff; font-family: inherit; font-size: 11.5px; padding: 3px 8px; border-radius: 4px; cursor: pointer; }
+  .lp-bar .terms2 { display: none; position: absolute; bottom: calc(100% + 10px); right: 20px; width: 320px; background: #fff; color: #334155; font-size: 12.5px; line-height: 1.6; padding: 14px 16px; border-radius: 12px; box-shadow: 0 12px 30px rgba(15,23,42,.25); }
+  .lp-bar .terms2.open { display: block; }
+  .page { padding-bottom: 84px !important; }
+  @media (max-width: 899px) {
+    .lp-util { display: none; }
+    .lp-hd .w { width: calc(100% - 40px); }
+    .lp-main { height: auto; padding-top: 10px; flex-wrap: wrap; gap: 0; }
+    .lp-left { display: contents; }
+    .lp-left .brand { order: 1; }
+    .lp-left .brand img { height: 25.3px; }
+    .lp-right { order: 2; margin-left: auto; }
+    .lp-call { font-size: 15px; padding: 7px 14px; gap: 6px; }
+    .lp-call svg { width: 16px; height: 16px; }
+    .lp-hd { position: sticky; top: 0; z-index: 800; border-bottom: 0; box-shadow: 0 1px 0 #eceff4; }
+    .lp-nav { order: 3; width: calc(100% + 40px); margin: 6px -20px 0; padding: 0 20px; box-sizing: border-box; gap: 22px; height: 46px; align-items: stretch; overflow-x: auto; scrollbar-width: none; }
+    .lp-nav::-webkit-scrollbar { display: none; }
+    .lp-nav a { display: flex; align-items: center; font-size: 15.5px; font-weight: 700; color: #a3abb8; padding: 0 2px; letter-spacing: -.5px; flex-shrink: 0; position: relative; }
+    .lp-bar { background: #111a33; }
+    .lp-bar .w { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 8px; height: auto; padding: 10px 14px calc(8px + env(safe-area-inset-bottom)); }
+    .lp-bar .bph { display: none; }
+    .lp-bar .bip svg { display: none; }
+    .lp-bar input[type=tel] { width: 100%; height: 44px; padding: 0 12px; border-radius: 10px; border: 1.5px solid #fff; background: #fff; color: #0f172a; font-size: 16px; }
+    .lp-bar input[type=tel]::placeholder { color: #94a3b8; }
+    .lp-bar .bbt.go { height: 44px; padding: 0 14px; border-radius: 10px; font-size: 15px; background: #3d7eff; box-shadow: none; }
+    .lp-bar .bag { margin-left: 0; font-size: 12px; color: #c7d2fe; gap: 6px; min-width: 0; }
+    .lp-bar .bag input { width: 15px; height: 15px; }
+    .lp-bar .bag button { font-size: 11px; padding: 2px 6px; color: #9cc0ff; border-color: rgba(156,192,255,.5); }
+    .lp-bar .bag { grid-column: 1 / -1; }
+    .lp-bar .bbt.home { height: 26px; font-size: 12px; padding: 0 10px; border-radius: 6px; background: transparent; border: 1px solid rgba(255,255,255,.35); box-shadow: none; }
+    .lp-side { display: none !important; }
+    .lp-bar .terms2 { left: 12px; right: 12px; width: auto; }
+    .page { padding-bottom: 112px !important; }
+  }
 </style>
 </head>
 <body>
+<header class="lp-hd">
+  <div class="w lp-util"><a href="/#/qna">질문/답변</a><a href="/#/complaint">불편접수</a><a href="/#/support">고객지원</a></div>
+  <div class="w lp-main">
+    <div class="lp-left">
+      <a class="brand" href="/landing" id="lp-logo"><img src="images/allpick-logo-sm.png" alt="올픽" width="78" height="28"></a>
+      <nav class="lp-nav"><a href="/">공식홈페이지</a><a href="/#/events">이벤트</a><a href="/#/reviews">후기</a></nav>
+    </div>
+    <div class="lp-right">
+    <a class="lp-call" href="tel:1800-9774"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>1800-9774</a></div>
+  </div>
+</header>
 <div class="page">
 
   <!-- 1. 히어로 (PC: 왼쪽 문구 · 오른쪽 신청 폼 / 모바일: 위아래) -->
@@ -490,12 +632,12 @@
         <h3>나는 얼마 받을 수 있을까?</h3>
         <p class="d">받을 수 있는 <b>최대 지원금</b>을 바로 알려드려요</p>
         <label class="l" for="f-name">이름</label>
-        <input type="text" id="f-name" autocomplete="name" maxlength="20" placeholder="이름을 입력해 주세요">
+        <input type="text" id="f-name" autocomplete="name" maxlength="20" placeholder="이름을 입력해주세요 (선택)">
         <label class="l" for="f-tel">연락처</label>
         <input type="tel" id="f-tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000">
         <div class="agree">
           <label><input type="checkbox" id="a1" checked><span><b>(필수)</b> 개인정보의 수집 및 이용</span> <a data-t="t1">보기</a></label>
-          <div class="terms" id="t1">수집 항목: 이름, 연락처<br>이용 목적: 인터넷·TV 가입 상담 및 혜택 안내<br>보유 기간: 상담 완료 후 지체 없이 파기 (관계 법령에 따라 보관이 필요한 경우 해당 기간)<br>동의를 거부할 수 있으나, 거부 시 상담이 어렵습니다.</div>
+          <div class="terms" id="t1">수집 항목: 이름, 연락처<br>이용 목적: 인터넷·TV 가입 상담 및 혜택 안내<br>보유 기간: 접수일로부터 3년<br>동의를 거부할 수 있으나, 거부 시 상담이 어렵습니다.</div>
         </div>
         <div class="err" id="f-err"></div>
         <button type="button" class="btn" id="f-submit">최대 지원금 확인하기</button>
@@ -619,12 +761,12 @@
       </div>
       <div class="end-f">
         <label class="end-l" for="g-name">이름</label>
-        <input type="text" id="g-name" autocomplete="name" maxlength="20" placeholder="이름을 입력해 주세요">
+        <input type="text" id="g-name" autocomplete="name" maxlength="20" placeholder="이름을 입력해주세요 (선택)">
         <label class="end-l" for="g-tel">연락처</label>
         <input type="tel" id="g-tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000">
         <div class="agree">
           <label><input type="checkbox" id="a2" checked><span><b>(필수)</b> 개인정보의 수집 및 이용</span> <a data-t="t2">보기</a></label>
-          <div class="terms" id="t2">수집 항목: 이름, 연락처<br>이용 목적: 인터넷·TV 가입 상담 및 혜택 안내<br>보유 기간: 상담 완료 후 지체 없이 파기 (관계 법령에 따라 보관이 필요한 경우 해당 기간)<br>동의를 거부할 수 있으나, 거부 시 상담이 어렵습니다.</div>
+          <div class="terms" id="t2">수집 항목: 이름, 연락처<br>이용 목적: 인터넷·TV 가입 상담 및 혜택 안내<br>보유 기간: 접수일로부터 3년<br>동의를 거부할 수 있으나, 거부 시 상담이 어렵습니다.</div>
         </div>
         <div class="err" id="g-err"></div>
         <button type="button" class="end-btn" id="g-submit">최대 지원금 확인하기 →</button>
@@ -632,45 +774,73 @@
     </div>
   </div></section>
 
-  <footer class="foot"><div class="wrap">
-    <b>올픽</b>
+  <section class="cband"><div class="cb-in">
+    <div class="cb-tx">
+      <div class="cb-h">비교가 복잡할 땐, 올픽에서 비교하세요!</div>
+      <div class="cb-s">모든 통신사 조건을 한 번에 안내</div>
+      <div class="cb-l">대표번호</div>
+      <a href="tel:1800-9774" class="cb-num">1800-9774</a>
+      <div class="cb-t">오전 9시 ~ 오후 8시 · 연중무휴</div>
+      <a href="tel:1800-9774" class="cb-call"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>전화 상담</a>
+    </div>
+    <img class="cb-ill" src="images/call-illust.webp" alt="" aria-hidden="true" loading="lazy">
+  </div></section>
+  <footer class="sfoot"><div class="sf-in">
+    <p class="sf-logo"><img src="images/allpick-logo-sm.png" alt="올픽" loading="lazy"></p>
     <p>상호명 : 에이엘네트웍스</p>
-    <p>사업자등록번호: 834-23-02069<span class="foot-sep"> | </span><br class="mo-only">통신판매업신고번호: 제2026-수원팔달-0488호</p>
+    <p>사업자등록번호: 834-23-02069 | 통신판매업신고번호: 제2026-수원팔달-0488호</p>
     <p>주소: 경기도 수원시 팔달구 경수대로 507번길 12-4, 2층</p>
+    <p>대표번호 <a href="tel:1800-9774">1800-9774</a></p>
+    <p>정보보호책임자 : 구자경</p>
+    <div class="sf-bt">
+      <div class="sf-lk"><a href="/#/terms">이용약관</a><a href="/#/privacy" class="b">개인정보처리방침</a></div>
+      <div class="sf-cp">Copyright 2026. 에이엘네트웍스 All Rights Reserved.<br>본 사이트의 모든 콘텐츠는 저작권법의 보호를 받으며, 무단 전재 및 재배포를 금합니다.</div>
+    </div>
   </div></footer>
 </div>
 
-<div class="sticky"><div class="in"><button type="button" class="btn" id="go-form">최대 지원금 확인하기</button></div></div>
+<div class="lp-side" id="lp-side">
+  <button type="button" class="tg" id="side-tg" aria-label="상담 배너 접기/펼치기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path id="side-chev" d="m9 18 6-6-6-6"></path></svg></button>
+  <div class="mn">
+    <button type="button" class="js-sub" title="지원금 확인하기" aria-label="지원금 확인하기" style="background:#eef3fc"><span style="width:22px;height:22px;border-radius:999px;background:#4167f6;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1">₩</span></button>
+    <button type="button" class="js-kk" title="카카오톡 상담" aria-label="카카오톡 상담" style="background:#fee500"><svg width="20" height="20" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.48 2 10.78c0 2.77 1.85 5.2 4.64 6.58l-.95 3.48c-.08.3.26.54.52.37l4.15-2.74c.54.06 1.08.09 1.64.09 5.52 0 10-3.48 10-7.78S17.52 3 12 3z"></path></svg></button>
+    <a href="tel:1800-9774" title="전화 상담 1800-9774" aria-label="전화 상담" style="background:#4167f6;color:#fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></a>
+  </div>
+  <div class="op">
+    <div class="hs" aria-hidden="true"><svg width="62" height="62" viewBox="0 0 64 64"><defs><linearGradient id="lpHeadsetG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a8dff"></stop><stop offset="1" stop-color="#2f55e8"></stop></linearGradient></defs><path d="M10 36v-6a22 22 0 0 1 44 0v6" fill="none" stroke="url(#lpHeadsetG)" stroke-width="5.5" stroke-linecap="round"></path><rect x="5" y="32" width="14" height="21" rx="6" fill="url(#lpHeadsetG)"></rect><rect x="45" y="32" width="14" height="21" rx="6" fill="url(#lpHeadsetG)"></rect><path d="M52 53c0 5-5 7-12 7" fill="none" stroke="#2f55e8" stroke-width="3" stroke-linecap="round"></path><rect x="34" y="56.5" width="9" height="6" rx="3" fill="#2f55e8"></rect><rect x="8" y="35" width="4" height="9" rx="2" fill="#ffffff" opacity="0.35"></rect></svg></div>
+    <h4>바로, <span>상담해보세요</span></h4>
+    <div class="bs">
+      <button type="button" class="b sub js-sub"><span><small>얼마나 받을 수 있을까?</small><b>지원금 확인하기</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></button>
+      <button type="button" class="b kk js-kk"><span><small>지금 바로, 실시간으로</small><b>카카오톡 상담</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></button>
+    </div>
+    <div class="cc"><span>365일 전문 상담센터</span><a href="tel:1800-9774">1800-9774</a><em>오전 9시 ~ 오후 8시 (연중무휴)</em></div>
+  </div>
+</div>
+<div class="lp-bar"><div class="w">
+  <a class="bph" href="tel:1800-9774"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></i><span><b>1800-9774</b><small>빠르고 간편한 상담신청</small></span></a>
+  <div class="bip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><input type="tel" id="b-tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="연락처를 입력해주세요"></div>
+  <button type="button" class="bbt go" id="b-submit">상담신청</button>
+  <div class="bag"><label><input type="checkbox" id="a3" checked>개인정보 수집이용 동의</label><button type="button" id="b-terms">내용보기</button></div>
+  <div class="terms2" id="t3">수집 항목: 연락처<br>이용 목적: 인터넷·TV 가입 상담 및 혜택 안내<br>보유 기간: 접수일로부터 3년<br>동의를 거부할 수 있으나, 거부 시 상담이 어렵습니다.</div>
+</div></div>
 
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  // 신청 폼이 화면에 보이면 하단 고정 버튼 숨김
-  try { new IntersectionObserver(function (es) { document.querySelector('.sticky').classList.toggle('hide', es[0].isIntersecting); }, { threshold: 0.35 }).observe($('consult')); } catch (e) {}
-  try { new IntersectionObserver(function (es) { document.querySelector('.sticky').classList.toggle('hide2', es[0].isIntersecting); }, { threshold: 0.35 }).observe($('consult2')); } catch (e) {}
   var digits = function (v) { return String(v || '').replace(/[^0-9]/g, ''); };
-  ['f-tel','g-tel'].forEach(function (id) { $(id).addEventListener('input', function () {
+  ['f-tel','g-tel','b-tel'].forEach(function (id) { $(id).addEventListener('input', function () {
     var d = digits(this.value).slice(0, 11);
-    this.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + '-' + d.slice(3) : d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4);
+    this.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + '-' + d.slice(3) : d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
   }); });
   document.querySelectorAll('[data-t]').forEach(function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); $(a.getAttribute('data-t')).classList.toggle('open'); });
   });
-  // 하단 버튼: 폼으로 이동 (폼이 화면에 보이면 바로 접수)
-  $('go-form').addEventListener('click', function () {
-    var r = $('consult').getBoundingClientRect();
-    if (r.top < innerHeight && r.bottom > 0 && $('f-name').value && $('f-tel').value) return $('f-submit').click();
-    $('consult').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    setTimeout(function () { $('f-name').focus({ preventScroll: true }); }, 500);
-  });
-
   var sending = false;
   function wire(p, ag) {
   $(p + '-submit').addEventListener('click', function () {
     var err = $(p + '-err'), btn = this, label = btn.textContent;
     var name = $(p + '-name').value.trim(), tel = digits($(p + '-tel').value);
     if (sending) return;
-    if (!name) { err.textContent = '이름을 입력해주세요.'; return; }
     if (!/^01[016789][0-9]{7,8}$/.test(tel)) { err.textContent = '휴대폰 번호를 정확히 입력해주세요.'; return; }
     if (!$(ag).checked) { err.textContent = '(필수) 개인정보 수집 및 이용에 동의해주세요.'; return; }
     err.textContent = '';
@@ -692,6 +862,42 @@
   });
   }
   wire('f', 'a1'); wire('g', 'a2');
+  // 올픽 로고: 현재 랜딩 맨 위로
+  $('lp-logo').addEventListener('click', function (e) { e.preventDefault(); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) { window.scrollTo(0, 0); } });
+  // 우측 상담 배너 (화면이 좁으면 접힌 상태로 시작)
+  if (innerWidth < 1560) { $('lp-side').classList.add('closed'); $('side-chev').setAttribute('d', 'm15 18-6-6 6-6'); }
+  $('side-tg').addEventListener('click', function () {
+    var c = $('lp-side').classList.toggle('closed');
+    $('side-chev').setAttribute('d', c ? 'm15 18-6-6 6-6' : 'm9 18 6-6-6-6');
+  });
+  document.querySelectorAll('.js-kk').forEach(function (b) { b.addEventListener('click', function () { window.open('https://pf.kakao.com/_qFxiWX/chat', '_blank', 'noopener'); }); });
+  document.querySelectorAll('.js-sub').forEach(function (b) { b.addEventListener('click', function () {
+    $('consult').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(function () { $('f-name').focus({ preventScroll: true }); }, 500);
+  }); });
+  // 하단 고정 배너: 연락처만으로 접수
+  $('b-terms').addEventListener('click', function () { $('t3').classList.toggle('open'); });
+  $('b-submit').addEventListener('click', function () {
+    var btn = this, tel = digits($('b-tel').value);
+    if (sending) return;
+    if (!/^01[016789][0-9]{7,8}$/.test(tel)) { alert('휴대폰 번호를 정확히 입력해주세요.'); $('b-tel').focus(); return; }
+    if (!$('a3').checked) { alert('개인정보 수집이용에 동의해주세요.'); return; }
+    sending = true; btn.disabled = true; btn.textContent = '접수 중...';
+    var fbMod = null;
+    import(new URL('firebase-boards.js?v=20261210b', document.baseURI).href).then(function (fb) {
+      fbMod = fb;
+      return fb.addConsult({ name: '', phone: tel, source: '랜딩페이지 하단배너' });
+    }).then(function (id) {
+      try { if (fbMod && fbMod.reportConsultConversion) fbMod.reportConsultConversion(id, '랜딩페이지 하단배너'); } catch (e) {}
+      try { if (window.gtag) gtag('event', 'generate_lead', { method: 'landing_bar' }); } catch (e) {}
+      $('b-tel').value = '';
+      setTimeout(function () { alert('상담 신청이 접수되었습니다.\n빠르게 연락드리겠습니다.'); }, 300);
+    }).catch(function (e) {
+      console.error('landing bar consult', e);
+      alert('접수 중 문제가 생겼어요. 다시 시도하시거나 1800-9774로 전화 주세요.');
+    }).then(function () { sending = false; btn.disabled = false; btn.textContent = '상담신청'; });
+  });
+
 })();
 </script>
 <!-- 네이버 광고 공통 스크립트 -->
