@@ -1,6 +1,12 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/(ld|Ld|lD|LD)",
+      "destination": "/landing.html"
+    }
+  ],
   "headers": [
     {
       "source": "/images/(.*)",
