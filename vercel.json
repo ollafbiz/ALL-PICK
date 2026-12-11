@@ -4,7 +4,7 @@
   "rewrites": [
     {
       "source": "/(ld|Ld|lD|LD)",
-      "destination": "/landing.html"
+      "destination": "/landing"
     }
   ],
   "headers": [
