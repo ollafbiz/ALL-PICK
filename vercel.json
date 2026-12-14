@@ -5,6 +5,10 @@
     {
       "source": "/(ld|Ld|lD|LD)",
       "destination": "/landing"
+    },
+    {
+      "source": "/(Lt|lT|LT)",
+      "destination": "/lt"
     }
   ],
   "headers": [
